@@ -1,0 +1,14 @@
+README.md
+pyproject.toml
+src/aipm_api.egg-info/PKG-INFO
+src/aipm_api.egg-info/SOURCES.txt
+src/aipm_api.egg-info/dependency_links.txt
+src/aipm_api.egg-info/requires.txt
+src/aipm_api.egg-info/top_level.txt
+src/app/__init__.py
+src/app/main.py
+src/app/core/__init__.py
+src/app/core/config.py
+src/app/core/logging.py
+src/app/core/request_id.py
+src/tests/test_health.py

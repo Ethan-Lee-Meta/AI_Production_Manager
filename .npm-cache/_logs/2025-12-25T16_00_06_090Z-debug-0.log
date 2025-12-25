@@ -1,0 +1,1070 @@
+0 verbose cli C:\Users\41513\AppData\Local\nvm\v20.11.1\node.exe C:\Users\41513\AppData\Local\nvm\v20.11.1\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.2.4
+2 info using node@v20.11.1
+3 timing npm:load:whichnode Completed in 6ms
+4 timing config:load:defaults Completed in 6ms
+5 timing config:load:file:C:\Users\41513\AppData\Local\nvm\v20.11.1\node_modules\npm\npmrc Completed in 5ms
+6 timing config:load:builtin Completed in 6ms
+7 timing config:load:cli Completed in 8ms
+8 timing config:load:env Completed in 1ms
+9 timing config:load:file:E:\01Small_Tools\AI_Production_Manager\apps\web\.npmrc Completed in 1ms
+10 timing config:load:project Completed in 4ms
+11 timing config:load:file:C:\Users\41513\.npmrc Completed in 1ms
+12 timing config:load:user Completed in 1ms
+13 timing config:load:file:C:\Users\41513\AppData\Local\nvm\v20.11.1\etc\npmrc Completed in 5ms
+14 timing config:load:global Completed in 5ms
+15 timing config:load:setEnvs Completed in 3ms
+16 timing config:load Completed in 35ms
+17 timing npm:load:configload Completed in 36ms
+18 timing config:load:flatten Completed in 6ms
+19 timing npm:load:mkdirpcache Completed in 0ms
+20 timing npm:load:mkdirplogs Completed in 1ms
+21 verbose title npm install
+22 verbose argv "--cache" "E:/01Small_Tools/AI_Production_Manager/.npm-cache" "install" "--no-audit" "--no-fund"
+23 timing npm:load:setTitle Completed in 2ms
+24 timing npm:load:display Completed in 2ms
+25 verbose logfile logs-max:10 dir:E:\01Small_Tools\AI_Production_Manager\.npm-cache\_logs\2025-12-25T16_00_06_090Z-
+26 verbose logfile E:\01Small_Tools\AI_Production_Manager\.npm-cache\_logs\2025-12-25T16_00_06_090Z-debug-0.log
+27 timing npm:load:logFile Completed in 26ms
+28 timing npm:load:timers Completed in 0ms
+29 timing npm:load:configScope Completed in 0ms
+30 timing npm:load Completed in 150ms
+31 timing arborist:ctor Completed in 1ms
+32 silly logfile done cleaning log files
+33 timing arborist:ctor Completed in 0ms
+34 timing idealTree:init Completed in 769ms
+35 timing idealTree:userRequests Completed in 0ms
+36 silly idealTree buildDeps
+37 timing idealTree:#root Completed in 0ms
+38 silly fetch manifest fsevents@~2.3.2
+39 http fetch GET 200 https://registry.npmjs.org/fsevents 29ms (cache hit)
+40 silly placeDep node_modules/chokidar fsevents@2.3.3 OK for: chokidar@3.6.0 want: ~2.3.2
+41 timing idealTree:node_modules/chokidar Completed in 38ms
+42 silly fetch manifest @esbuild/aix-ppc64@0.21.5
+43 http fetch GET 200 https://registry.npmjs.org/@esbuild%2faix-ppc64 10ms (cache hit)
+44 silly fetch manifest @esbuild/android-arm@0.21.5
+45 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fandroid-arm 13ms (cache hit)
+46 silly fetch manifest @esbuild/android-arm64@0.21.5
+47 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fandroid-arm64 11ms (cache hit)
+48 silly fetch manifest @esbuild/android-x64@0.21.5
+49 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fandroid-x64 11ms (cache hit)
+50 silly fetch manifest @esbuild/darwin-arm64@0.21.5
+51 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fdarwin-arm64 14ms (cache hit)
+52 silly fetch manifest @esbuild/darwin-x64@0.21.5
+53 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fdarwin-x64 15ms (cache hit)
+54 silly fetch manifest @esbuild/freebsd-arm64@0.21.5
+55 http fetch GET 200 https://registry.npmjs.org/@esbuild%2ffreebsd-arm64 11ms (cache hit)
+56 silly fetch manifest @esbuild/freebsd-x64@0.21.5
+57 http fetch GET 200 https://registry.npmjs.org/@esbuild%2ffreebsd-x64 13ms (cache hit)
+58 silly fetch manifest @esbuild/linux-arm@0.21.5
+59 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-arm 12ms (cache hit)
+60 silly fetch manifest @esbuild/linux-arm64@0.21.5
+61 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-arm64 11ms (cache hit)
+62 silly fetch manifest @esbuild/linux-ia32@0.21.5
+63 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-ia32 13ms (cache hit)
+64 silly fetch manifest @esbuild/linux-loong64@0.21.5
+65 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-loong64 11ms (cache hit)
+66 silly fetch manifest @esbuild/linux-mips64el@0.21.5
+67 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-mips64el 11ms (cache hit)
+68 silly fetch manifest @esbuild/linux-ppc64@0.21.5
+69 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-ppc64 15ms (cache hit)
+70 silly fetch manifest @esbuild/linux-riscv64@0.21.5
+71 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-riscv64 24ms (cache hit)
+72 silly fetch manifest @esbuild/linux-s390x@0.21.5
+73 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-s390x 15ms (cache hit)
+74 silly fetch manifest @esbuild/linux-x64@0.21.5
+75 http fetch GET 200 https://registry.npmjs.org/@esbuild%2flinux-x64 12ms (cache hit)
+76 silly fetch manifest @esbuild/netbsd-x64@0.21.5
+77 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fnetbsd-x64 11ms (cache hit)
+78 silly fetch manifest @esbuild/openbsd-x64@0.21.5
+79 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fopenbsd-x64 14ms (cache hit)
+80 silly fetch manifest @esbuild/sunos-x64@0.21.5
+81 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fsunos-x64 11ms (cache hit)
+82 silly fetch manifest @esbuild/win32-arm64@0.21.5
+83 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fwin32-arm64 12ms (cache hit)
+84 silly fetch manifest @esbuild/win32-ia32@0.21.5
+85 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fwin32-ia32 15ms (cache hit)
+86 silly placeDep node_modules/esbuild @esbuild/aix-ppc64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+87 silly placeDep node_modules/esbuild @esbuild/android-arm@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+88 silly placeDep node_modules/esbuild @esbuild/android-arm64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+89 silly placeDep node_modules/esbuild @esbuild/android-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+90 silly placeDep node_modules/esbuild @esbuild/darwin-arm64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+91 silly placeDep node_modules/esbuild @esbuild/darwin-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+92 silly placeDep node_modules/esbuild @esbuild/freebsd-arm64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+93 silly placeDep node_modules/esbuild @esbuild/freebsd-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+94 silly placeDep node_modules/esbuild @esbuild/linux-arm@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+95 silly placeDep node_modules/esbuild @esbuild/linux-arm64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+96 silly placeDep node_modules/esbuild @esbuild/linux-ia32@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+97 silly placeDep node_modules/esbuild @esbuild/linux-loong64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+98 silly placeDep node_modules/esbuild @esbuild/linux-mips64el@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+99 silly placeDep node_modules/esbuild @esbuild/linux-ppc64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+100 silly placeDep node_modules/esbuild @esbuild/linux-riscv64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+101 silly placeDep node_modules/esbuild @esbuild/linux-s390x@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+102 silly placeDep node_modules/esbuild @esbuild/linux-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+103 silly placeDep node_modules/esbuild @esbuild/netbsd-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+104 silly placeDep node_modules/esbuild @esbuild/openbsd-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+105 silly placeDep node_modules/esbuild @esbuild/sunos-x64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+106 silly placeDep node_modules/esbuild @esbuild/win32-arm64@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+107 silly placeDep node_modules/esbuild @esbuild/win32-ia32@0.21.5 OK for: esbuild@0.21.5 want: 0.21.5
+108 timing idealTree:node_modules/esbuild Completed in 424ms
+109 silly fetch manifest rollup@^4.20.0
+110 http fetch GET 200 https://registry.npmjs.org/rollup 27ms (cache hit)
+111 silly fetch manifest fsevents@~2.3.3
+112 silly placeDep node_modules/vite fsevents@2.3.3 OK for: vite@5.4.10 want: ~2.3.3
+113 silly placeDep node_modules/vite rollup@4.54.0 OK for: vite@5.4.10 want: ^4.20.0
+114 silly fetch manifest @rollup/rollup-darwin-arm64@4.54.0
+115 silly fetch manifest @rollup/rollup-android-arm64@4.54.0
+116 silly fetch manifest @rollup/rollup-win32-arm64-msvc@4.54.0
+117 silly fetch manifest @rollup/rollup-freebsd-arm64@4.54.0
+118 silly fetch manifest @rollup/rollup-linux-arm64-gnu@4.54.0
+119 silly fetch manifest @rollup/rollup-linux-arm64-musl@4.54.0
+120 silly fetch manifest @rollup/rollup-android-arm-eabi@4.54.0
+121 silly fetch manifest @rollup/rollup-linux-arm-gnueabihf@4.54.0
+122 silly fetch manifest @rollup/rollup-linux-arm-musleabihf@4.54.0
+123 silly fetch manifest @rollup/rollup-win32-ia32-msvc@4.54.0
+124 silly fetch manifest @rollup/rollup-linux-loong64-gnu@4.54.0
+125 silly fetch manifest @rollup/rollup-linux-riscv64-gnu@4.54.0
+126 silly fetch manifest @rollup/rollup-linux-riscv64-musl@4.54.0
+127 silly fetch manifest @rollup/rollup-linux-ppc64-gnu@4.54.0
+128 silly fetch manifest @rollup/rollup-linux-s390x-gnu@4.54.0
+129 silly fetch manifest @rollup/rollup-darwin-x64@4.54.0
+130 silly fetch manifest @rollup/rollup-freebsd-x64@4.54.0
+131 silly fetch manifest @rollup/rollup-linux-x64-gnu@4.54.0
+132 silly fetch manifest @rollup/rollup-linux-x64-musl@4.54.0
+133 silly fetch manifest @rollup/rollup-openharmony-arm64@4.54.0
+134 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-android-arm64 84ms (cache hit)
+135 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-darwin-arm64 87ms (cache hit)
+136 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm64-gnu 86ms (cache hit)
+137 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-freebsd-arm64 89ms (cache hit)
+138 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-loong64-gnu 85ms (cache hit)
+139 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-musl 80ms (cache hit)
+140 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-x64-gnu 78ms (cache hit)
+141 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-win32-arm64-msvc 97ms (cache hit)
+142 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm64-musl 97ms (cache hit)
+143 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-gnu 90ms (cache hit)
+144 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-android-arm-eabi 100ms (cache hit)
+145 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-s390x-gnu 93ms (cache hit)
+146 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-win32-ia32-msvc 103ms (cache hit)
+147 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm-gnueabihf 108ms (cache hit)
+148 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-gnu 100ms (cache hit)
+149 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-freebsd-x64 100ms (cache hit)
+150 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm-musleabihf 111ms (cache hit)
+151 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-darwin-x64 104ms (cache hit)
+152 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-openharmony-arm64 103ms (cache hit)
+153 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-x64-musl 105ms (cache hit)
+154 timing idealTree:node_modules/vite Completed in 213ms
+155 timing idealTree:node_modules/chokidar/node_modules/fsevents Completed in 0ms
+156 timing idealTree:node_modules/esbuild/node_modules/@esbuild/aix-ppc64 Completed in 0ms
+157 timing idealTree:node_modules/esbuild/node_modules/@esbuild/android-arm Completed in 0ms
+158 timing idealTree:node_modules/esbuild/node_modules/@esbuild/android-arm64 Completed in 0ms
+159 timing idealTree:node_modules/esbuild/node_modules/@esbuild/android-x64 Completed in 0ms
+160 timing idealTree:node_modules/esbuild/node_modules/@esbuild/darwin-arm64 Completed in 0ms
+161 timing idealTree:node_modules/esbuild/node_modules/@esbuild/darwin-x64 Completed in 0ms
+162 timing idealTree:node_modules/esbuild/node_modules/@esbuild/freebsd-arm64 Completed in 0ms
+163 timing idealTree:node_modules/esbuild/node_modules/@esbuild/freebsd-x64 Completed in 0ms
+164 timing idealTree:node_modules/esbuild/node_modules/@esbuild/linux-arm Completed in 0ms
+165 timing idealTree:node_modules/esbuild/node_modules/@esbuild/linux-arm64 Completed in 0ms
+166 timing idealTree:node_modules/esbuild/node_modules/@esbuild/linux-ia32 Completed in 0ms
+167 timing idealTree:node_modules/esbuild/node_modules/@esbuild/linux-loong64 Completed in 0ms
+168 timing idealTree:node_modules/esbuild/node_modules/@esbuild/linux-mips64el Completed in 0ms
+169 timing idealTree:node_modules/esbuild/node_modules/@esbuild/linux-ppc64 Completed in 0ms
+170 timing idealTree:node_modules/esbuild/node_modules/@esbuild/linux-riscv64 Completed in 0ms
+171 timing idealTree:node_modules/esbuild/node_modules/@esbuild/linux-s390x Completed in 0ms
+172 timing idealTree:node_modules/esbuild/node_modules/@esbuild/linux-x64 Completed in 0ms
+173 timing idealTree:node_modules/esbuild/node_modules/@esbuild/netbsd-x64 Completed in 0ms
+174 timing idealTree:node_modules/esbuild/node_modules/@esbuild/openbsd-x64 Completed in 0ms
+175 timing idealTree:node_modules/esbuild/node_modules/@esbuild/sunos-x64 Completed in 0ms
+176 timing idealTree:node_modules/esbuild/node_modules/@esbuild/win32-arm64 Completed in 0ms
+177 timing idealTree:node_modules/esbuild/node_modules/@esbuild/win32-ia32 Completed in 0ms
+178 timing idealTree:node_modules/vite/node_modules/fsevents Completed in 0ms
+179 silly placeDep node_modules/vite @rollup/rollup-android-arm-eabi@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+180 silly placeDep node_modules/vite @rollup/rollup-android-arm64@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+181 silly placeDep node_modules/vite @rollup/rollup-darwin-arm64@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+182 silly placeDep node_modules/vite @rollup/rollup-darwin-x64@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+183 silly placeDep node_modules/vite @rollup/rollup-freebsd-arm64@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+184 silly placeDep node_modules/vite @rollup/rollup-freebsd-x64@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+185 silly placeDep node_modules/vite @rollup/rollup-linux-arm-gnueabihf@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+186 silly placeDep node_modules/vite @rollup/rollup-linux-arm-musleabihf@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+187 silly placeDep node_modules/vite @rollup/rollup-linux-arm64-gnu@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+188 silly placeDep node_modules/vite @rollup/rollup-linux-arm64-musl@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+189 silly placeDep node_modules/vite @rollup/rollup-linux-loong64-gnu@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+190 silly placeDep node_modules/vite @rollup/rollup-linux-ppc64-gnu@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+191 silly placeDep node_modules/vite @rollup/rollup-linux-riscv64-gnu@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+192 silly placeDep node_modules/vite @rollup/rollup-linux-riscv64-musl@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+193 silly placeDep node_modules/vite @rollup/rollup-linux-s390x-gnu@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+194 silly placeDep node_modules/vite @rollup/rollup-linux-x64-gnu@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+195 silly placeDep node_modules/vite @rollup/rollup-linux-x64-musl@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+196 silly placeDep node_modules/vite @rollup/rollup-openharmony-arm64@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+197 silly placeDep node_modules/vite @rollup/rollup-win32-arm64-msvc@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+198 silly placeDep node_modules/vite @rollup/rollup-win32-ia32-msvc@4.54.0 OK for: rollup@4.54.0 want: 4.54.0
+199 timing idealTree:node_modules/vite/node_modules/rollup Completed in 41ms
+200 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-android-arm-eabi Completed in 0ms
+201 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-android-arm64 Completed in 0ms
+202 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-darwin-arm64 Completed in 0ms
+203 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-darwin-x64 Completed in 0ms
+204 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-freebsd-arm64 Completed in 0ms
+205 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-freebsd-x64 Completed in 0ms
+206 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-linux-arm-gnueabihf Completed in 0ms
+207 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-linux-arm-musleabihf Completed in 0ms
+208 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-linux-arm64-gnu Completed in 0ms
+209 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-linux-arm64-musl Completed in 0ms
+210 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-linux-loong64-gnu Completed in 0ms
+211 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-linux-ppc64-gnu Completed in 0ms
+212 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-linux-riscv64-gnu Completed in 0ms
+213 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-linux-riscv64-musl Completed in 0ms
+214 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-linux-s390x-gnu Completed in 0ms
+215 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-linux-x64-gnu Completed in 0ms
+216 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-linux-x64-musl Completed in 0ms
+217 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-openharmony-arm64 Completed in 0ms
+218 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-win32-arm64-msvc Completed in 0ms
+219 timing idealTree:node_modules/vite/node_modules/@rollup/rollup-win32-ia32-msvc Completed in 0ms
+220 timing idealTree:buildDeps Completed in 721ms
+221 timing idealTree:fixDepFlags Completed in 6ms
+222 timing idealTree Completed in 1505ms
+223 timing reify:loadTrees Completed in 1507ms
+224 timing reify:diffTrees Completed in 12ms
+225 silly reify mark retired [
+225 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\fsevents'
+225 silly reify ]
+226 silly reify mark retired [
+226 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\rollup'
+226 silly reify ]
+227 silly reify mark retired [
+227 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\aix-ppc64'
+227 silly reify ]
+228 silly reify mark retired [
+228 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\android-arm'
+228 silly reify ]
+229 silly reify mark retired [
+229 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\android-arm64'
+229 silly reify ]
+230 silly reify mark retired [
+230 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\android-x64'
+230 silly reify ]
+231 silly reify mark retired [
+231 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\darwin-arm64'
+231 silly reify ]
+232 silly reify mark retired [
+232 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\darwin-x64'
+232 silly reify ]
+233 silly reify mark retired [
+233 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\freebsd-arm64'
+233 silly reify ]
+234 silly reify mark retired [
+234 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\freebsd-x64'
+234 silly reify ]
+235 silly reify mark retired [
+235 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-arm'
+235 silly reify ]
+236 silly reify mark retired [
+236 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-arm64'
+236 silly reify ]
+237 silly reify mark retired [
+237 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-ia32'
+237 silly reify ]
+238 silly reify mark retired [
+238 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-mips64el'
+238 silly reify ]
+239 silly reify mark retired [
+239 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-ppc64'
+239 silly reify ]
+240 silly reify mark retired [
+240 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-riscv64'
+240 silly reify ]
+241 silly reify mark retired [
+241 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-loong64'
+241 silly reify ]
+242 silly reify mark retired [
+242 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-s390x'
+242 silly reify ]
+243 silly reify mark retired [
+243 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-x64'
+243 silly reify ]
+244 silly reify mark retired [
+244 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\netbsd-x64'
+244 silly reify ]
+245 silly reify mark retired [
+245 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\openbsd-x64'
+245 silly reify ]
+246 silly reify mark retired [
+246 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\sunos-x64'
+246 silly reify ]
+247 silly reify mark retired [
+247 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\win32-ia32'
+247 silly reify ]
+248 silly reify mark retired [
+248 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\win32-arm64'
+248 silly reify ]
+249 silly reify mark retired [
+249 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-android-arm-eabi'
+249 silly reify ]
+250 silly reify mark retired [
+250 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-android-arm64'
+250 silly reify ]
+251 silly reify mark retired [
+251 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-darwin-arm64'
+251 silly reify ]
+252 silly reify mark retired [
+252 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-darwin-x64'
+252 silly reify ]
+253 silly reify mark retired [
+253 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-freebsd-arm64'
+253 silly reify ]
+254 silly reify mark retired [
+254 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-freebsd-x64'
+254 silly reify ]
+255 silly reify mark retired [
+255 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-arm-gnueabihf'
+255 silly reify ]
+256 silly reify mark retired [
+256 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-arm-musleabihf'
+256 silly reify ]
+257 silly reify mark retired [
+257 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-arm64-gnu'
+257 silly reify ]
+258 silly reify mark retired [
+258 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-arm64-musl'
+258 silly reify ]
+259 silly reify mark retired [
+259 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-loong64-gnu'
+259 silly reify ]
+260 silly reify mark retired [
+260 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-ppc64-gnu'
+260 silly reify ]
+261 silly reify mark retired [
+261 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-riscv64-gnu'
+261 silly reify ]
+262 silly reify mark retired [
+262 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-riscv64-musl'
+262 silly reify ]
+263 silly reify mark retired [
+263 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-s390x-gnu'
+263 silly reify ]
+264 silly reify mark retired [
+264 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-x64-gnu'
+264 silly reify ]
+265 silly reify mark retired [
+265 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-x64-musl'
+265 silly reify ]
+266 silly reify mark retired [
+266 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-openharmony-arm64'
+266 silly reify ]
+267 silly reify mark retired [
+267 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-win32-arm64-msvc'
+267 silly reify ]
+268 silly reify mark retired [
+268 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-win32-ia32-msvc'
+268 silly reify ]
+269 silly reify mark retired [
+269 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\autoprefixer',
+269 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\autoprefixer',
+269 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\autoprefixer.cmd',
+269 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\autoprefixer.ps1'
+269 silly reify ]
+270 silly reify mark retired [
+270 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\browserslist',
+270 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\browserslist',
+270 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\browserslist.cmd',
+270 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\browserslist.ps1'
+270 silly reify ]
+271 silly reify mark retired [
+271 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\baseline-browser-mapping',
+271 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\baseline-browser-mapping',
+271 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\baseline-browser-mapping.cmd',
+271 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\baseline-browser-mapping.ps1'
+271 silly reify ]
+272 silly reify mark retired [
+272 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild',
+272 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\esbuild',
+272 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\esbuild.cmd',
+272 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\esbuild.ps1'
+272 silly reify ]
+273 silly reify mark retired [
+273 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\cssesc',
+273 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\cssesc',
+273 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\cssesc.cmd',
+273 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\cssesc.ps1'
+273 silly reify ]
+274 silly reify mark retired [
+274 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\jiti',
+274 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\jiti',
+274 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\jiti.cmd',
+274 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\jiti.ps1'
+274 silly reify ]
+275 silly reify mark retired [
+275 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\js-yaml',
+275 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\js-yaml',
+275 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\js-yaml.cmd',
+275 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\js-yaml.ps1'
+275 silly reify ]
+276 silly reify mark retired [
+276 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\json5',
+276 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\json5',
+276 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\json5.cmd',
+276 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\json5.ps1'
+276 silly reify ]
+277 silly reify mark retired [
+277 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\jsesc',
+277 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\jsesc',
+277 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\jsesc.cmd',
+277 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\jsesc.ps1'
+277 silly reify ]
+278 silly reify mark retired [
+278 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\loose-envify',
+278 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\loose-envify',
+278 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\loose-envify.cmd',
+278 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\loose-envify.ps1'
+278 silly reify ]
+279 silly reify mark retired [
+279 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\nanoid',
+279 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\nanoid',
+279 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\nanoid.cmd',
+279 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\nanoid.ps1'
+279 silly reify ]
+280 silly reify mark retired [
+280 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\openapi-typescript',
+280 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\openapi-typescript',
+280 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\openapi-typescript.cmd',
+280 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\openapi-typescript.ps1'
+280 silly reify ]
+281 silly reify mark retired [
+281 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\resolve',
+281 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\resolve',
+281 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\resolve.cmd',
+281 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\resolve.ps1'
+281 silly reify ]
+282 silly reify mark retired [
+282 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\tailwindcss',
+282 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tailwind',
+282 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tailwind.cmd',
+282 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tailwind.ps1',
+282 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tailwindcss',
+282 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tailwindcss.cmd',
+282 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tailwindcss.ps1'
+282 silly reify ]
+283 silly reify mark retired [
+283 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\sucrase',
+283 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\sucrase',
+283 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\sucrase.cmd',
+283 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\sucrase.ps1',
+283 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\sucrase-node',
+283 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\sucrase-node.cmd',
+283 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\sucrase-node.ps1'
+283 silly reify ]
+284 silly reify mark retired [
+284 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\semver',
+284 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\semver',
+284 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\semver.cmd',
+284 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\semver.ps1'
+284 silly reify ]
+285 silly reify mark retired [
+285 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\update-browserslist-db',
+285 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\update-browserslist-db',
+285 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\update-browserslist-db.cmd',
+285 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\update-browserslist-db.ps1'
+285 silly reify ]
+286 silly reify mark retired [
+286 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\typescript',
+286 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tsc',
+286 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tsc.cmd',
+286 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tsc.ps1',
+286 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tsserver',
+286 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tsserver.cmd',
+286 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tsserver.ps1'
+286 silly reify ]
+287 silly reify mark retired [
+287 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite',
+287 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\vite',
+287 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\vite.cmd',
+287 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\vite.ps1'
+287 silly reify ]
+288 silly reify mark retired [
+288 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\yaml',
+288 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\yaml',
+288 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\yaml.cmd',
+288 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\yaml.ps1'
+288 silly reify ]
+289 silly reify mark retired [
+289 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@babel\\parser',
+289 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\parser',
+289 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\parser.cmd',
+289 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\parser.ps1'
+289 silly reify ]
+290 silly reify moves {
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\fsevents': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.fsevents-v0Y0QyPv',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\rollup': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.rollup-kW5PVO6t',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\aix-ppc64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.aix-ppc64-R9A32aFk',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\android-arm': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.android-arm-7WTD66xq',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\android-arm64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.android-arm64-TlbnoQCQ',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\android-x64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.android-x64-fUJEzt59',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\darwin-arm64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.darwin-arm64-ZUDBtlyU',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\darwin-x64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.darwin-x64-BrmMjns7',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\freebsd-arm64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.freebsd-arm64-wP0pWNZm',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\freebsd-x64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.freebsd-x64-Qsh6tspo',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-arm': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.linux-arm-Df70ynnS',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-arm64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.linux-arm64-ApJCbd0K',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-ia32': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.linux-ia32-tIHtjYeL',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-mips64el': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.linux-mips64el-CKSCwXR4',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-ppc64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.linux-ppc64-ZXJqrK6p',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-riscv64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.linux-riscv64-lPIcobCV',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-loong64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.linux-loong64-CImzCXN3',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-s390x': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.linux-s390x-jRltFmDY',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\linux-x64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.linux-x64-Uq26uAXZ',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\netbsd-x64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.netbsd-x64-Ha4dRxKs',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\openbsd-x64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.openbsd-x64-8gy428V0',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\sunos-x64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.sunos-x64-T3nplvwu',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\win32-ia32': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.win32-ia32-FFumZ6JU',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\win32-arm64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@esbuild\\.win32-arm64-Qa3huVwS',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-android-arm-eabi': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-android-arm-eabi-LTcv2POQ',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-android-arm64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-android-arm64-wfQNlOpd',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-darwin-arm64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-darwin-arm64-ZcsXNUoC',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-darwin-x64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-darwin-x64-eEEftDyV',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-freebsd-arm64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-freebsd-arm64-qNAN07di',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-freebsd-x64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-freebsd-x64-efXvk9Od',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-arm-gnueabihf': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-linux-arm-gnueabihf-Cb3MI92p',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-arm-musleabihf': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-linux-arm-musleabihf-qLZTyO9s',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-arm64-gnu': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-linux-arm64-gnu-tT06yFX1',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-arm64-musl': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-linux-arm64-musl-Q4fjAGmS',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-loong64-gnu': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-linux-loong64-gnu-rf1F8m09',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-ppc64-gnu': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-linux-ppc64-gnu-g07eDDq9',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-riscv64-gnu': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-linux-riscv64-gnu-Z9a7mmfm',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-riscv64-musl': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-linux-riscv64-musl-b8vuTMgw',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-s390x-gnu': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-linux-s390x-gnu-rG54uMN1',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-x64-gnu': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-linux-x64-gnu-NEvfLPo5',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-linux-x64-musl': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-linux-x64-musl-rtLSW0Xu',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-openharmony-arm64': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-openharmony-arm64-DxrGYkjf',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-win32-arm64-msvc': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-win32-arm64-msvc-XJrjMT9H',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\rollup-win32-ia32-msvc': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@rollup\\.rollup-win32-ia32-msvc-5A9lqmQN',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\autoprefixer': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.autoprefixer-POTukOMp',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\autoprefixer': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.autoprefixer-5EKVLehh',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\autoprefixer.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.autoprefixer.cmd-mWSaSAQk',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\autoprefixer.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.autoprefixer.ps1-wjALqFBv',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\browserslist': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.browserslist-V69iLN1n',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\browserslist': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.browserslist-hA4iHxCz',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\browserslist.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.browserslist.cmd-HXpuOpuT',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\browserslist.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.browserslist.ps1-rL8AMl9e',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\baseline-browser-mapping': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.baseline-browser-mapping-yBYcJ9Y0',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\baseline-browser-mapping': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.baseline-browser-mapping-5hU1VV6O',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\baseline-browser-mapping.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.baseline-browser-mapping.cmd-miXaO99Q',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\baseline-browser-mapping.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.baseline-browser-mapping.ps1-NpUnv2DC',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.esbuild-vdkoW0Yl',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\esbuild': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.esbuild-F1cN1vxG',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\esbuild.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.esbuild.cmd-1Xg5YbeI',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\esbuild.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.esbuild.ps1-qKwqhep5',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\cssesc': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.cssesc-rNIJbUwE',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\cssesc': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.cssesc-pva0KX0g',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\cssesc.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.cssesc.cmd-0YSzCksT',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\cssesc.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.cssesc.ps1-MkBkBaD9',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\jiti': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.jiti-26bWLXbL',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\jiti': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.jiti-b8s4eQhT',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\jiti.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.jiti.cmd-UN3T0RyO',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\jiti.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.jiti.ps1-P8sqWzoK',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\js-yaml': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.js-yaml-7rjgUnVK',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\js-yaml': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.js-yaml-mChZUqP9',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\js-yaml.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.js-yaml.cmd-6zYTypO1',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\js-yaml.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.js-yaml.ps1-uRaXFhfe',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\json5': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.json5-uoaVt4SO',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\json5': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.json5-mp9WL2KM',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\json5.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.json5.cmd-3M23lGEo',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\json5.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.json5.ps1-eKnSF8CY',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\jsesc': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.jsesc-oz9HlYoE',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\jsesc': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.jsesc-Truyf4YR',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\jsesc.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.jsesc.cmd-CuZFqtri',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\jsesc.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.jsesc.ps1-jz69X4s6',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\loose-envify': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.loose-envify-RbojET80',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\loose-envify': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.loose-envify-KyO3BX64',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\loose-envify.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.loose-envify.cmd-towvDHyK',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\loose-envify.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.loose-envify.ps1-sFkEX9vK',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\nanoid': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.nanoid-11Xds4Ay',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\nanoid': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.nanoid-umoweCY5',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\nanoid.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.nanoid.cmd-IT5NNY4t',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\nanoid.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.nanoid.ps1-09e4BZWW',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\openapi-typescript': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.openapi-typescript-uSfuxCtq',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\openapi-typescript': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.openapi-typescript-3DRRd2JD',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\openapi-typescript.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.openapi-typescript.cmd-JhZTHIp3',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\openapi-typescript.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.openapi-typescript.ps1-rsHidDbb',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\resolve': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.resolve-SHn8f6pn',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\resolve': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.resolve-u9deSgF0',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\resolve.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.resolve.cmd-qAkkUVhA',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\resolve.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.resolve.ps1-xVwR9MTz',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\tailwindcss': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.tailwindcss-nLmNYyaZ',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tailwind': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.tailwind-1lsvob1F',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tailwind.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.tailwind.cmd-2HhWEjL3',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tailwind.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.tailwind.ps1-pTNdZqeR',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tailwindcss': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.tailwindcss-J63Ng3mE',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tailwindcss.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.tailwindcss.cmd-ISqZrQV0',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tailwindcss.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.tailwindcss.ps1-G8zU0YtD',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\sucrase': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.sucrase-MYSsAkAI',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\sucrase': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.sucrase-tTj0JEIF',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\sucrase.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.sucrase.cmd-wXm90n43',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\sucrase.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.sucrase.ps1-6rVUmmwE',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\sucrase-node': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.sucrase-node-niEbq1lr',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\sucrase-node.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.sucrase-node.cmd-OIbikv8m',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\sucrase-node.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.sucrase-node.ps1-2hL9EjPu',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\semver': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.semver-8ByFmZff',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\semver': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.semver-V3ICURbw',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\semver.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.semver.cmd-aFSabL7Z',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\semver.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.semver.ps1-ChT3BUiR',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\update-browserslist-db': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.update-browserslist-db-GxRrYIwV',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\update-browserslist-db': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.update-browserslist-db-Pw7uXdKd',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\update-browserslist-db.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.update-browserslist-db.cmd-2C3d5Nku',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\update-browserslist-db.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.update-browserslist-db.ps1-9h2DQsiZ',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\typescript': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.typescript-E9ixSznE',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tsc': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.tsc-QsylQeOq',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tsc.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.tsc.cmd-jiv04JJK',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tsc.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.tsc.ps1-9BVuPK2i',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tsserver': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.tsserver-e0TPItN7',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tsserver.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.tsserver.cmd-Tu5NG67P',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\tsserver.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.tsserver.ps1-HHJTKI7R',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.vite-JUMKQ4ev',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\vite': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.vite-XIqivedQ',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\vite.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.vite.cmd-yfePDx7J',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\vite.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.vite.ps1-OXJF8yNG',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\yaml': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.yaml-3squN0Oi',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\yaml': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.yaml-kl0vPXz8',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\yaml.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.yaml.cmd-6Pgj8vr9',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\yaml.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.yaml.ps1-PwAKIQHj',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@babel\\parser': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\@babel\\.parser-4xpksQOB',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\parser': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.parser-ftPWOVpf',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\parser.cmd': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.parser.cmd-TKtRR0re',
+290 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\parser.ps1': 'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\.bin\\.parser.ps1-30n9lPLP'
+290 silly reify }
+291 timing reify:retireShallow Completed in 137ms
+292 timing reify:createSparse Completed in 59ms
+293 timing reify:loadBundles Completed in 0ms
+294 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-win32-ia32-msvc
+295 silly reify mark deleted [
+295 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-win32-ia32-msvc'
+295 silly reify ]
+296 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-win32-arm64-msvc
+297 silly reify mark deleted [
+297 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-win32-arm64-msvc'
+297 silly reify ]
+298 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-openharmony-arm64
+299 silly reify mark deleted [
+299 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-openharmony-arm64'
+299 silly reify ]
+300 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-linux-x64-musl
+301 silly reify mark deleted [
+301 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-linux-x64-musl'
+301 silly reify ]
+302 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-linux-x64-gnu
+303 silly reify mark deleted [
+303 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-linux-x64-gnu'
+303 silly reify ]
+304 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-linux-s390x-gnu
+305 silly reify mark deleted [
+305 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-linux-s390x-gnu'
+305 silly reify ]
+306 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-linux-riscv64-musl
+307 silly reify mark deleted [
+307 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-linux-riscv64-musl'
+307 silly reify ]
+308 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-linux-riscv64-gnu
+309 silly reify mark deleted [
+309 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-linux-riscv64-gnu'
+309 silly reify ]
+310 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-linux-ppc64-gnu
+311 silly reify mark deleted [
+311 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-linux-ppc64-gnu'
+311 silly reify ]
+312 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-linux-loong64-gnu
+313 silly reify mark deleted [
+313 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-linux-loong64-gnu'
+313 silly reify ]
+314 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-linux-arm64-musl
+315 silly reify mark deleted [
+315 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-linux-arm64-musl'
+315 silly reify ]
+316 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-linux-arm64-gnu
+317 silly reify mark deleted [
+317 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-linux-arm64-gnu'
+317 silly reify ]
+318 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-linux-arm-musleabihf
+319 silly reify mark deleted [
+319 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-linux-arm-musleabihf'
+319 silly reify ]
+320 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-linux-arm-gnueabihf
+321 silly reify mark deleted [
+321 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-linux-arm-gnueabihf'
+321 silly reify ]
+322 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-freebsd-x64
+323 silly reify mark deleted [
+323 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-freebsd-x64'
+323 silly reify ]
+324 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-freebsd-arm64
+325 silly reify mark deleted [
+325 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-freebsd-arm64'
+325 silly reify ]
+326 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-darwin-x64
+327 silly reify mark deleted [
+327 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-darwin-x64'
+327 silly reify ]
+328 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-darwin-arm64
+329 silly reify mark deleted [
+329 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-darwin-arm64'
+329 silly reify ]
+330 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-android-arm64
+331 silly reify mark deleted [
+331 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-android-arm64'
+331 silly reify ]
+332 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\@rollup\rollup-android-arm-eabi
+333 silly reify mark deleted [
+333 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\@rollup\\rollup-android-arm-eabi'
+333 silly reify ]
+334 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\vite\node_modules\fsevents
+335 silly reify mark deleted [
+335 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\vite\\node_modules\\fsevents'
+335 silly reify ]
+336 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\win32-ia32
+337 silly reify mark deleted [
+337 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\win32-ia32'
+337 silly reify ]
+338 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\win32-arm64
+339 silly reify mark deleted [
+339 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\win32-arm64'
+339 silly reify ]
+340 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\sunos-x64
+341 silly reify mark deleted [
+341 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\sunos-x64'
+341 silly reify ]
+342 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\openbsd-x64
+343 silly reify mark deleted [
+343 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\openbsd-x64'
+343 silly reify ]
+344 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\netbsd-x64
+345 silly reify mark deleted [
+345 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\netbsd-x64'
+345 silly reify ]
+346 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\linux-x64
+347 silly reify mark deleted [
+347 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\linux-x64'
+347 silly reify ]
+348 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\linux-s390x
+349 silly reify mark deleted [
+349 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\linux-s390x'
+349 silly reify ]
+350 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\linux-riscv64
+351 silly reify mark deleted [
+351 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\linux-riscv64'
+351 silly reify ]
+352 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\linux-ppc64
+353 silly reify mark deleted [
+353 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\linux-ppc64'
+353 silly reify ]
+354 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\linux-mips64el
+355 silly reify mark deleted [
+355 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\linux-mips64el'
+355 silly reify ]
+356 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\linux-loong64
+357 silly reify mark deleted [
+357 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\linux-loong64'
+357 silly reify ]
+358 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\linux-ia32
+359 silly reify mark deleted [
+359 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\linux-ia32'
+359 silly reify ]
+360 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\linux-arm64
+361 silly reify mark deleted [
+361 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\linux-arm64'
+361 silly reify ]
+362 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\linux-arm
+363 silly reify mark deleted [
+363 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\linux-arm'
+363 silly reify ]
+364 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\freebsd-x64
+365 silly reify mark deleted [
+365 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\freebsd-x64'
+365 silly reify ]
+366 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\freebsd-arm64
+367 silly reify mark deleted [
+367 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\freebsd-arm64'
+367 silly reify ]
+368 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\darwin-x64
+369 silly reify mark deleted [
+369 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\darwin-x64'
+369 silly reify ]
+370 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\darwin-arm64
+371 silly reify mark deleted [
+371 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\darwin-arm64'
+371 silly reify ]
+372 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\android-x64
+373 silly reify mark deleted [
+373 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\android-x64'
+373 silly reify ]
+374 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\android-arm64
+375 silly reify mark deleted [
+375 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\android-arm64'
+375 silly reify ]
+376 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\android-arm
+377 silly reify mark deleted [
+377 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\android-arm'
+377 silly reify ]
+378 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\esbuild\node_modules\@esbuild\aix-ppc64
+379 silly reify mark deleted [
+379 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\esbuild\\node_modules\\@esbuild\\aix-ppc64'
+379 silly reify ]
+380 verbose reify failed optional dependency E:\01Small_Tools\AI_Production_Manager\apps\web\node_modules\chokidar\node_modules\fsevents
+381 silly reify mark deleted [
+381 silly reify   'E:\\01Small_Tools\\AI_Production_Manager\\apps\\web\\node_modules\\chokidar\\node_modules\\fsevents'
+381 silly reify ]
+382 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-win32-ia32-msvc Completed in 30ms
+383 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-win32-arm64-msvc Completed in 30ms
+384 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-openharmony-arm64 Completed in 29ms
+385 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-linux-x64-musl Completed in 29ms
+386 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-linux-x64-gnu Completed in 29ms
+387 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-linux-s390x-gnu Completed in 29ms
+388 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-linux-riscv64-musl Completed in 30ms
+389 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-linux-riscv64-gnu Completed in 29ms
+390 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-linux-ppc64-gnu Completed in 29ms
+391 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-linux-loong64-gnu Completed in 29ms
+392 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-linux-arm64-musl Completed in 29ms
+393 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-linux-arm64-gnu Completed in 29ms
+394 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-linux-arm-musleabihf Completed in 29ms
+395 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-linux-arm-gnueabihf Completed in 29ms
+396 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-freebsd-x64 Completed in 29ms
+397 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-freebsd-arm64 Completed in 30ms
+398 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-darwin-x64 Completed in 30ms
+399 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-darwin-arm64 Completed in 29ms
+400 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-android-arm64 Completed in 29ms
+401 timing reifyNode:node_modules/vite/node_modules/@rollup/rollup-android-arm-eabi Completed in 29ms
+402 timing reifyNode:node_modules/vite/node_modules/fsevents Completed in 29ms
+403 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/win32-ia32 Completed in 29ms
+404 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/win32-arm64 Completed in 29ms
+405 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/sunos-x64 Completed in 30ms
+406 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/openbsd-x64 Completed in 30ms
+407 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/netbsd-x64 Completed in 30ms
+408 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/linux-x64 Completed in 30ms
+409 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/linux-s390x Completed in 29ms
+410 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/linux-riscv64 Completed in 29ms
+411 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/linux-ppc64 Completed in 29ms
+412 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/linux-mips64el Completed in 29ms
+413 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/linux-loong64 Completed in 29ms
+414 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/linux-ia32 Completed in 29ms
+415 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/linux-arm64 Completed in 29ms
+416 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/linux-arm Completed in 29ms
+417 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/freebsd-x64 Completed in 29ms
+418 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/freebsd-arm64 Completed in 30ms
+419 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/darwin-x64 Completed in 30ms
+420 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/darwin-arm64 Completed in 30ms
+421 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/android-x64 Completed in 30ms
+422 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/android-arm64 Completed in 30ms
+423 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/android-arm Completed in 30ms
+424 timing reifyNode:node_modules/esbuild/node_modules/@esbuild/aix-ppc64 Completed in 30ms
+425 timing reifyNode:node_modules/chokidar/node_modules/fsevents Completed in 30ms
+426 silly tarball no local data for rollup@https://registry.npmjs.org/rollup/-/rollup-4.54.0.tgz. Extracting by manifest.
+427 http fetch GET 200 https://registry.npmjs.org/yaml 171ms (cache hit)
+428 http fetch GET 200 https://registry.npmjs.org/@babel%2fparser 181ms (cache hit)
+429 http fetch GET 200 https://registry.npmjs.org/semver 185ms (cache hit)
+430 http fetch GET 200 https://registry.npmjs.org/sucrase 183ms (cache hit)
+431 http fetch GET 200 https://registry.npmjs.org/update-browserslist-db 195ms (cache hit)
+432 http fetch GET 200 https://registry.npmjs.org/resolve 197ms (cache hit)
+433 http fetch GET 200 https://registry.npmjs.org/json5 194ms (cache hit)
+434 http fetch GET 200 https://registry.npmjs.org/openapi-typescript 205ms (cache hit)
+435 http fetch GET 200 https://registry.npmjs.org/jsesc 206ms (cache hit)
+436 http fetch GET 200 https://registry.npmjs.org/loose-envify 205ms (cache hit)
+437 http fetch GET 200 https://registry.npmjs.org/js-yaml 207ms (cache hit)
+438 http fetch GET 200 https://registry.npmjs.org/cssesc 214ms (cache hit)
+439 http fetch GET 200 https://registry.npmjs.org/baseline-browser-mapping 212ms (cache hit)
+440 http fetch GET 200 https://registry.npmjs.org/vite 242ms (cache hit)
+441 http fetch GET 200 https://registry.npmjs.org/jiti 245ms (cache hit)
+442 http fetch GET 200 https://registry.npmjs.org/tailwindcss 266ms (cache hit)
+443 http fetch GET 200 https://registry.npmjs.org/typescript 306ms (cache hit)
+444 http fetch GET 200 https://registry.npmjs.org/autoprefixer 328ms (cache hit)
+445 http fetch GET 200 https://registry.npmjs.org/nanoid 361ms (cache hit)
+446 http fetch GET 200 https://registry.npmjs.org/esbuild 360ms (cache hit)
+447 http fetch GET 200 https://registry.npmjs.org/browserslist 375ms (cache hit)
+448 http fetch GET 200 https://registry.npmjs.org/json5/-/json5-2.2.3.tgz 428ms (cache hit)
+449 http fetch GET 200 https://registry.npmjs.org/semver/-/semver-6.3.1.tgz 450ms (cache hit)
+450 http fetch GET 200 https://registry.npmjs.org/yaml/-/yaml-2.8.2.tgz 467ms (cache hit)
+451 http fetch GET 200 https://registry.npmjs.org/update-browserslist-db/-/update-browserslist-db-1.2.3.tgz 442ms (cache hit)
+452 http fetch GET 200 https://registry.npmjs.org/resolve/-/resolve-1.22.11.tgz 438ms (cache hit)
+453 http fetch GET 200 https://registry.npmjs.org/@babel/parser/-/parser-7.28.5.tgz 461ms (cache hit)
+454 http fetch GET 200 https://registry.npmjs.org/loose-envify/-/loose-envify-1.4.0.tgz 423ms (cache hit)
+455 http fetch GET 200 https://registry.npmjs.org/openapi-typescript/-/openapi-typescript-7.5.2.tgz 428ms (cache hit)
+456 http fetch GET 200 https://registry.npmjs.org/sucrase/-/sucrase-3.35.1.tgz 449ms (cache hit)
+457 http fetch GET 200 https://registry.npmjs.org/jsesc/-/jsesc-3.1.0.tgz 427ms (cache hit)
+458 http fetch GET 200 https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz 412ms (cache hit)
+459 http fetch GET 200 https://registry.npmjs.org/js-yaml/-/js-yaml-4.1.1.tgz 416ms (cache hit)
+460 http fetch GET 200 https://registry.npmjs.org/jiti/-/jiti-1.21.7.tgz 384ms (cache hit)
+461 http fetch GET 200 https://registry.npmjs.org/vite/-/vite-5.4.10.tgz 389ms (cache hit)
+462 http fetch GET 200 https://registry.npmjs.org/tailwindcss/-/tailwindcss-3.4.15.tgz 353ms (cache hit)
+463 http fetch GET 200 https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.9.11.tgz 415ms (cache hit)
+464 http fetch GET 200 https://registry.npmjs.org/typescript/-/typescript-5.6.3.tgz 305ms (cache hit)
+465 http fetch GET 200 https://registry.npmjs.org/autoprefixer/-/autoprefixer-10.4.20.tgz 291ms (cache hit)
+466 http fetch GET 200 https://registry.npmjs.org/esbuild/-/esbuild-0.21.5.tgz 262ms (cache hit)
+467 http fetch GET 200 https://registry.npmjs.org/nanoid/-/nanoid-3.3.11.tgz 285ms (cache hit)
+468 http fetch GET 200 https://registry.npmjs.org/browserslist/-/browserslist-4.28.1.tgz 280ms (cache hit)
+469 timing reifyNode:node_modules/cssesc Completed in 1499ms
+470 timing reifyNode:node_modules/jsesc Completed in 1500ms
+471 timing reifyNode:node_modules/semver Completed in 1502ms
+472 timing reifyNode:node_modules/loose-envify Completed in 1508ms
+473 timing reifyNode:node_modules/update-browserslist-db Completed in 1509ms
+474 timing reifyNode:node_modules/esbuild Completed in 1525ms
+475 timing reifyNode:node_modules/browserslist Completed in 1538ms
+476 timing reifyNode:node_modules/baseline-browser-mapping Completed in 1539ms
+477 timing reifyNode:node_modules/json5 Completed in 1609ms
+478 timing reifyNode:node_modules/nanoid Completed in 1617ms
+479 timing reifyNode:node_modules/@babel/parser Completed in 2365ms
+480 timing reifyNode:node_modules/jiti Completed in 3260ms
+481 timing reifyNode:node_modules/js-yaml Completed in 3266ms
+482 timing reifyNode:node_modules/vite Completed in 4046ms
+483 timing reifyNode:node_modules/autoprefixer Completed in 4067ms
+484 timing reifyNode:node_modules/openapi-typescript Completed in 4091ms
+485 timing reifyNode:node_modules/resolve Completed in 4387ms
+486 timing reifyNode:node_modules/sucrase Completed in 6118ms
+487 timing reifyNode:node_modules/yaml Completed in 7310ms
+488 http fetch GET 200 https://registry.npmjs.org/rollup/-/rollup-4.54.0.tgz 7233ms (cache miss)
+489 timing reifyNode:node_modules/vite/node_modules/rollup Completed in 7312ms
+490 timing reifyNode:node_modules/tailwindcss Completed in 7414ms
+491 timing reifyNode:node_modules/typescript Completed in 8073ms
+492 timing reify:unpack Completed in 8077ms
+493 timing reify:unretire Completed in 1ms
+494 timing build:queue Completed in 6ms
+495 timing build:link:node_modules/@babel/parser Completed in 178ms
+496 timing build:link:node_modules/baseline-browser-mapping Completed in 176ms
+497 timing build:link:node_modules/browserslist Completed in 176ms
+498 timing build:link:node_modules/autoprefixer Completed in 176ms
+499 timing build:link:node_modules/esbuild Completed in 175ms
+500 timing build:link:node_modules/jiti Completed in 176ms
+501 timing build:link:node_modules/js-yaml Completed in 176ms
+502 timing build:link:node_modules/vite/node_modules/rollup Completed in 173ms
+503 timing build:link:node_modules/resolve Completed in 174ms
+504 timing build:link:node_modules/nanoid Completed in 175ms
+505 timing build:link:node_modules/openapi-typescript Completed in 175ms
+506 timing build:link:node_modules/cssesc Completed in 177ms
+507 timing build:link:node_modules/jsesc Completed in 176ms
+508 timing build:link:node_modules/sucrase Completed in 174ms
+509 timing build:link:node_modules/loose-envify Completed in 175ms
+510 timing build:link:node_modules/tailwindcss Completed in 174ms
+511 timing build:link:node_modules/semver Completed in 175ms
+512 timing build:link:node_modules/vite Completed in 174ms
+513 timing build:link:node_modules/json5 Completed in 177ms
+514 timing build:link:node_modules/update-browserslist-db Completed in 175ms
+515 timing build:link:node_modules/yaml Completed in 175ms
+516 timing build:link:node_modules/typescript Completed in 177ms
+517 timing build:link Completed in 182ms
+518 info run esbuild@0.21.5 postinstall node_modules/esbuild node install.js
+519 info run esbuild@0.21.5 postinstall { code: 0, signal: null }
+520 timing build:run:postinstall:node_modules/esbuild Completed in 1274ms
+521 timing build:run:postinstall Completed in 1275ms
+522 timing build:deps Completed in 1464ms
+523 timing build Completed in 1465ms
+524 timing reify:build Completed in 1466ms
+525 timing reify:trash Completed in 207ms
+526 timing reify:save Completed in 88ms
+527 timing reify Completed in 11585ms
+528 silly CHANGE node_modules/@babel/parser
+529 silly CHANGE node_modules/yaml
+530 silly CHANGE node_modules/vite
+531 silly ADD
+532 silly ADD
+533 silly ADD
+534 silly ADD
+535 silly ADD
+536 silly ADD
+537 silly ADD
+538 silly ADD
+539 silly ADD
+540 silly ADD
+541 silly ADD
+542 silly ADD
+543 silly ADD
+544 silly ADD
+545 silly ADD
+546 silly ADD
+547 silly ADD
+548 silly ADD
+549 silly ADD
+550 silly ADD
+551 silly ADD node_modules/vite/node_modules/rollup
+552 silly ADD
+553 silly CHANGE node_modules/typescript
+554 silly CHANGE node_modules/update-browserslist-db
+555 silly CHANGE node_modules/semver
+556 silly CHANGE node_modules/sucrase
+557 silly CHANGE node_modules/tailwindcss
+558 silly CHANGE node_modules/resolve
+559 silly CHANGE node_modules/openapi-typescript
+560 silly CHANGE node_modules/nanoid
+561 silly CHANGE node_modules/loose-envify
+562 silly CHANGE node_modules/jsesc
+563 silly CHANGE node_modules/json5
+564 silly CHANGE node_modules/js-yaml
+565 silly CHANGE node_modules/jiti
+566 silly CHANGE node_modules/cssesc
+567 silly CHANGE node_modules/esbuild
+568 silly ADD
+569 silly ADD
+570 silly ADD
+571 silly ADD
+572 silly ADD
+573 silly ADD
+574 silly ADD
+575 silly ADD
+576 silly ADD
+577 silly ADD
+578 silly ADD
+579 silly ADD
+580 silly ADD
+581 silly ADD
+582 silly ADD
+583 silly ADD
+584 silly ADD
+585 silly ADD
+586 silly ADD
+587 silly ADD
+588 silly ADD
+589 silly ADD
+590 silly ADD
+591 silly CHANGE node_modules/baseline-browser-mapping
+592 silly CHANGE node_modules/browserslist
+593 silly CHANGE node_modules/autoprefixer
+594 silly REMOVE node_modules/@rollup/rollup-win32-ia32-msvc
+595 silly REMOVE node_modules/@rollup/rollup-win32-arm64-msvc
+596 silly REMOVE node_modules/@rollup/rollup-openharmony-arm64
+597 silly REMOVE node_modules/@rollup/rollup-linux-x64-musl
+598 silly REMOVE node_modules/@rollup/rollup-linux-x64-gnu
+599 silly REMOVE node_modules/@rollup/rollup-linux-s390x-gnu
+600 silly REMOVE node_modules/@rollup/rollup-linux-riscv64-musl
+601 silly REMOVE node_modules/@rollup/rollup-linux-riscv64-gnu
+602 silly REMOVE node_modules/@rollup/rollup-linux-ppc64-gnu
+603 silly REMOVE node_modules/@rollup/rollup-linux-loong64-gnu
+604 silly REMOVE node_modules/@rollup/rollup-linux-arm64-musl
+605 silly REMOVE node_modules/@rollup/rollup-linux-arm64-gnu
+606 silly REMOVE node_modules/@rollup/rollup-linux-arm-musleabihf
+607 silly REMOVE node_modules/@rollup/rollup-linux-arm-gnueabihf
+608 silly REMOVE node_modules/@rollup/rollup-freebsd-x64
+609 silly REMOVE node_modules/@rollup/rollup-freebsd-arm64
+610 silly REMOVE node_modules/@rollup/rollup-darwin-x64
+611 silly REMOVE node_modules/@rollup/rollup-darwin-arm64
+612 silly REMOVE node_modules/@rollup/rollup-android-arm64
+613 silly REMOVE node_modules/@rollup/rollup-android-arm-eabi
+614 silly REMOVE node_modules/@esbuild/win32-arm64
+615 silly REMOVE node_modules/@esbuild/win32-ia32
+616 silly REMOVE node_modules/@esbuild/sunos-x64
+617 silly REMOVE node_modules/@esbuild/openbsd-x64
+618 silly REMOVE node_modules/@esbuild/netbsd-x64
+619 silly REMOVE node_modules/@esbuild/linux-x64
+620 silly REMOVE node_modules/@esbuild/linux-s390x
+621 silly REMOVE node_modules/@esbuild/linux-loong64
+622 silly REMOVE node_modules/@esbuild/linux-riscv64
+623 silly REMOVE node_modules/@esbuild/linux-ppc64
+624 silly REMOVE node_modules/@esbuild/linux-mips64el
+625 silly REMOVE node_modules/@esbuild/linux-ia32
+626 silly REMOVE node_modules/@esbuild/linux-arm64
+627 silly REMOVE node_modules/@esbuild/linux-arm
+628 silly REMOVE node_modules/@esbuild/freebsd-x64
+629 silly REMOVE node_modules/@esbuild/freebsd-arm64
+630 silly REMOVE node_modules/@esbuild/darwin-x64
+631 silly REMOVE node_modules/@esbuild/darwin-arm64
+632 silly REMOVE node_modules/@esbuild/android-x64
+633 silly REMOVE node_modules/@esbuild/android-arm64
+634 silly REMOVE node_modules/@esbuild/android-arm
+635 silly REMOVE node_modules/@esbuild/aix-ppc64
+636 silly REMOVE node_modules/rollup
+637 silly REMOVE node_modules/fsevents
+638 timing command:install Completed in 11601ms
+639 verbose exit 0
+640 timing npm Completed in 12059ms
+641 info ok

@@ -1,0 +1,639 @@
+MASTER_PLAN:
+  meta:
+    based_on_arch_digest: AI 视频与图像制作管理器 — ARCH_DIGEST
+    arch_digest_input_sha256: e397e6abf65fac20d288ce60a75b229d3571e3ef3fd4f304ce8176b31162a748
+    ordering_heuristics:
+      - 'O1: 门禁/可观测性/错误信封/request-id/CI 环境优先'
+      - 'O2: DB + 存储层骨架优先于业务 API'
+      - 'O3: API 路由 + DTO 契约优先于 UI'
+      - 'O4: 尽早打通最小可用垂直切片（API-first happy path）'
+      - 'O5: 扩展/边界情况/性能优化后置'
+    locked_invariants_reminder:
+      - '端口锁定: 2000(web) / 7000(api)'
+      - 'API base 锁定: /api/v1'
+      - 必须有错误信封（error envelope）+ X-Request-Id header
+      - 实体 + 不可变性规则按 ARCH_DIGEST 锁定
+      - '目录 allow-list: apps/{api,web}, contracts, scripts, docs, data, tmp'
+  steps:
+    - id: Step-01
+      title: 引导门禁 + 可观测性基线（API 核心）
+      goal: 一个可运行的 API server，并且始终满足：(a) JSONL 日志包含 request_id，(b) 标准错误信封（error envelope），(c) /health 按锁定 schema 响应。
+      touched_areas:
+        - apps/api/src/app/main.py
+        - apps/api/src/app/core/{config.py,logging.py,request_id.py,errors.py,health.py}
+        - apps/api/src/app/core/middleware/*
+        - scripts/gate_api_smoke.sh
+        - scripts/gate_all.sh
+        - docs/OBSERVABILITY.md
+      entry_criteria:
+        - Repo 已按 ARCH_DIGEST 的目录 allow-list 初始化。
+        - 不需要任何先前步骤。
+        - 开发者可以在本地环境用 uvicorn 启动 API（Python 3.11.9）。
+      exit_criteria:
+        - 'GET /health 返回 JSON，字段包含: status, version, db, storage, last_error_summary（按 ARCH_DIGEST）。'
+        - 所有 API 响应都包含 X-Request-Id header（若请求未提供则生成）。
+        - 未处理异常返回锁定的错误信封结构。
+        - scripts/gate_api_smoke.sh 在干净检出下通过。
+      verification:
+        commands:
+          - cmd: bash scripts/gate_api_smoke.sh
+            expect: 退出码 0；打印/回显 health JSON，并确认存在 X-Request-Id header。
+          - cmd: curl -fsS http://localhost:7000/health
+            expect: JSON 对象包含键 {status,version,db,storage,last_error_summary}。
+          - cmd: curl -fsSI http://localhost:7000/health | grep -i '^x-request-id:'
+            expect: 返回一行 X-Request-Id header。
+          - cmd: curl -fsS http://localhost:7000/openapi.json > /dev/null
+            expect: 退出码 0（OpenAPI 可用）。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+          - git reset --hard HEAD~1   # 仅当该步骤提交未 push
+      notes:
+        - 本步骤除 /health 与 /openapi.json 外不要求任何业务端点。
+        - '日志必须包含必填字段: ts, level, request_id, method, path, status, latency_ms, event, entity_refs（按 ARCH_DIGEST）。'
+
+    - id: Step-02
+      title: DB + 存储骨架（engine/session + Alembic 引导）
+      depends_on:
+        - Step-01
+      goal: SQLite DB 连通性与 Alembic 迁移可用；启动时校验/创建存储根目录。
+      touched_areas:
+        - apps/api/src/app/db/{engine.py,session.py,alembic_env.py}
+        - apps/api/alembic.ini
+        - apps/api/alembic/ (env.py, versions/)
+        - apps/api/src/app/core/config.py
+        - scripts/gate_db_smoke.sh
+      entry_criteria:
+        - Step-01 已合并。
+        - AIPM_DATABASE_URL 与 AIPM_STORAGE_ROOT 默认按 ARCH_DIGEST，或通过 env 提供。
+      exit_criteria:
+        - 在全新 DB 上执行 alembic upgrade head 成功。
+        - API 启动后 /health 中 db=ok 且 storage=ok（或 degraded 并给出 last_error_summary）。
+        - scripts/gate_db_smoke.sh 在干净检出下通过。
+      verification:
+        commands:
+          - cmd: bash scripts/gate_db_smoke.sh
+            expect: 退出码 0；创建/使用 ./data/app.db 并确认 alembic upgrade head 成功。
+          - cmd: python -c "import os; import sqlite3; p=os.getenv('AIPM_DATABASE_URL','sqlite:///./data/app.db').replace('sqlite:///',''); con=sqlite3.connect(p); print('ok', con.execute('select 1').fetchone())"
+            expect: 输出 ok (1,)。
+          - cmd: curl -fsS http://localhost:7000/health | grep -E '"db"[[:space:]]*:[[:space:]]*"ok"|"storage"[[:space:]]*:[[:space:]]*"ok"'
+            expect: 包含 db="ok" 且 storage="ok"（优选）或 degraded 且 last_error_summary 非空。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+          - alembic downgrade -1   # 仅用于步骤验证期间创建的本地 DB
+      notes:
+        - 迁移必须按 ARCH_DIGEST 的回滚策略支持逐步可逆（down revisions）。
+        - 本阶段不引入外部队列/服务。
+
+    - id: Step-03
+      title: 核心领域模型 v1（Project/Series/Shot）+ 迁移
+      depends_on:
+        - Step-02
+      goal: Project→Series→Shot 三张表存在，并具备锁定 FK 边、软删除字段、基础索引。
+      touched_areas:
+        - apps/api/src/app/db/models/{base.py,project.py,series.py,shot.py}
+        - apps/api/alembic/versions/<rev>_core_org_tables.py
+        - apps/api/src/app/modules/{projects,series,shots}/store_sqlite.py
+        - apps/api/src/app/modules/{projects,series,shots}/dto.py
+      entry_criteria:
+        - Step-02 已合并。
+        - Alembic 环境已可用。
+      exit_criteria:
+        - Series.project_id 与 Shot.series_id 的 FK 与 relationship_lock 一致。
+        - Project/Series/Shot 上存在 deleted_at 软删除字段（按删除规则）。
+        - DB 迁移可干净升级与降级。
+      verification:
+        commands:
+          - cmd: alembic upgrade head
+            expect: 退出码 0。
+          - cmd: python -c "import os,sqlite3; p=os.getenv('AIPM_DATABASE_URL','sqlite:///./data/app.db').replace('sqlite:///',''); con=sqlite3.connect(p); rows=con.execute('select name from sqlite_master where type=\"table\"').fetchall(); print([r[0] for r in rows])"
+            expect: 列表包含 Project/Series/Shot 表（名称按实现）以及 alembic_version。
+          - cmd: alembic downgrade -1 && alembic upgrade head
+            expect: 两个命令均成功（迁移可逆）。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+          - alembic downgrade -1   # 仅本地 DB
+      notes:
+        - 此阶段 DTO/store 可为占位，但模型字段必须对齐 ARCH_DIGEST 锁（id/created_at 不可变、deleted_at 软删）。
+
+    - id: Step-04
+      title: 完整领域模型锁定（其余实体）+ 迁移
+      depends_on:
+        - Step-03
+      goal: entity_catalog_locked 中全部 11 个实体存在，并在数据访问层强制证据链不可变规则（PromptPack/GenerationRun/ReviewResult/Link 禁止原地更新）。
+      touched_areas:
+        - apps/api/src/app/db/models/{asset.py,character.py,style.py,promptpack.py,run.py,review.py,provider.py,link.py}
+        - apps/api/alembic/versions/<rev>_evidence_entities.py
+        - apps/api/src/app/modules/*/store_sqlite.py
+        - apps/api/src/app/modules/*/dto.py
+      entry_criteria:
+        - Step-03 已合并。
+        - 已复核锁定实体目录与 relationship_lock（无命名漂移）。
+      exit_criteria:
+        - ARCH_DIGEST 的所有 core_fk_edges 以 DB 约束形式存在。
+        - PromptPack, GenerationRun, ReviewResult, Link 在 store 层无 'update' 变更路径（append-only 语义）。
+        - 迁移可干净升级与降级。
+      verification:
+        commands:
+          - cmd: alembic upgrade head
+            expect: 退出码 0。
+          - cmd: python -c "import os,sqlite3; p=os.getenv('AIPM_DATABASE_URL','sqlite:///./data/app.db').replace('sqlite:///',''); con=sqlite3.connect(p); n=con.execute('select count(*) from sqlite_master where type=\"table\"').fetchone()[0]; print('tables',n)"
+            expect: tables 数量 >= 12（包含 alembic_version）。
+          - cmd: alembic downgrade -1 && alembic upgrade head
+            expect: 均成功。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+          - alembic downgrade -1   # 仅本地 DB
+      notes:
+        - ARCH_DIGEST 中的字段不可变列表应由 store/repository 模式强制（例如 update DTO 排除不可变字段）。
+        - 与存储相关字段（storage_uri, content_sha256）在 Asset 上先定义，即使存储 API 后续再实现。
+
+    - id: Step-05
+      title: API 契约基础（DTO 基座、分页、路由骨架）+ OpenAPI 锁定
+      depends_on:
+        - Step-04
+      goal: /api/v1 下全部最小端点存在，具备 DTO schema、分页响应结构、request-id 传递，以及已提交的 OpenAPI 锁文件。
+      touched_areas:
+        - apps/api/src/app/main.py
+        - apps/api/src/app/core/{errors.py,pagination.py}
+        - apps/api/src/app/modules/*/router.py
+        - apps/api/src/app/modules/*/dto.py
+        - contracts/openapi.lock.yaml
+        - scripts/export_openapi.sh
+        - scripts/verify_openapi_lock.sh
+      entry_criteria:
+        - Step-04 已合并。
+        - '约定: contracts/openapi.lock.yaml 成为 API 单一事实源；未来变更必须走 CR-L2。'
+      exit_criteria:
+        - endpoints_minimum_set_locked 列出的所有端点组在 /api/v1 下出现在 OpenAPI 中。
+        - '列表端点符合分页锁定响应结构: {items,next_cursor,total_hint?}。'
+        - scripts/verify_openapi_lock.sh 通过且无 diff。
+      verification:
+        commands:
+          - cmd: bash scripts/export_openapi.sh
+            expect: 从 live OpenAPI 生成/刷新 contracts/openapi.lock.yaml。
+          - cmd: bash scripts/verify_openapi_lock.sh
+            expect: 退出码 0；与已提交 lock 无差异。
+          - cmd: curl -fsS http://localhost:7000/openapi.json | head -c 120
+            expect: 有效 JSON，以 {"openapi":...} 开头。
+          - cmd: curl -fsS http://localhost:7000/api/v1/diagnostics/recent-errors || true
+            expect: 200 且返回有界列表；或仅在 diagnostics 明确延期时返回 501/404（必须跟踪；为满足 O1/O3，建议现在就包含）。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+      notes:
+        - 业务逻辑可临时返回 501 Not Implemented，但适用时响应仍必须符合 error_envelope_locked。
+        - 这是契约形态预计频繁变化的最后一步；之后如无 CR-L2，不应更改 OpenAPI。
+
+    - id: Step-06
+      title: Projects API 实现（CRUD + list）
+      depends_on:
+        - Step-05
+      goal: Project 的 CRUD 与 list 端点可对接 SQLite 正常工作，包含软删除/恢复（如适用）。
+      touched_areas:
+        - apps/api/src/app/modules/projects/{router.py,service.py,store_sqlite.py,dto.py}
+        - apps/api/src/app/core/pagination.py
+        - apps/api/src/app/core/errors.py
+        - tests/test_projects_api.py
+      entry_criteria:
+        - Step-05 已合并。
+        - OpenAPI lock 已提交且 verify 脚本通过。
+      exit_criteria:
+        - Project 的 POST/GET/PATCH/DELETE 按契约行为返回；失败时返回错误信封。
+        - List 支持 limit/cursor 与基础 q 过滤，符合 pagination_locked。
+        - scripts/verify_openapi_lock.sh 仍通过（无契约漂移）。
+      verification:
+        commands:
+          - cmd: bash scripts/verify_openapi_lock.sh
+            expect: 退出码 0。
+          - cmd: curl -fsS -X POST http://localhost:7000/api/v1/projects -H 'Content-Type: application/json' -d '{"name":"demo"}'
+            expect: 200/201 且返回 Project JSON（包含 id 与 created_at）。
+          - cmd: curl -fsS 'http://localhost:7000/api/v1/projects?limit=50'
+            expect: JSON {items:[...],next_cursor:null|string}。
+          - cmd: pytest -q tests/test_projects_api.py
+            expect: 测试全通过。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+
+    - id: Step-07
+      title: Series + Shots API 实现（CRUD + list；作用域过滤）
+      depends_on:
+        - Step-06
+      goal: Series 端点强制 project_id；Shot 端点强制 series_id；shot 排序字段可持久化并可 list。
+      touched_areas:
+        - apps/api/src/app/modules/series/{router.py,service.py,store_sqlite.py,dto.py}
+        - apps/api/src/app/modules/shots/{router.py,service.py,store_sqlite.py,dto.py}
+        - tests/test_series_shots_api.py
+      entry_criteria:
+        - Step-06 已合并。
+        - 至少可通过 API 创建一个 Project（来自 Step-06）。
+      exit_criteria:
+        - Series list 在缺少 project_id 时返回验证错误（422），并使用错误信封映射。
+        - Shots list 在缺少 series_id 时同理。
+        - Shot 排序字段可设置与读取（支撑后续 SeriesWorkspace）。
+        - OpenAPI lock verify 仍通过。
+      verification:
+        commands:
+          - cmd: bash scripts/verify_openapi_lock.sh
+            expect: 退出码 0。
+          - cmd: pytest -q tests/test_series_shots_api.py
+            expect: 测试全通过。
+          - cmd: curl -fsS 'http://localhost:7000/api/v1/series?project_id=<PROJECT_ID>'
+            expect: 200 且为分页列表结构。
+          - cmd: curl -fsS 'http://localhost:7000/api/v1/shots?series_id=<SERIES_ID>'
+            expect: 200 且为分页列表结构。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+      notes:
+        - 使用 relationship_lock FK 边，并在创建时建立 Link 关系（project:has_series, series:has_shot），如果 Link service 已存在；否则将 Link 创建延后到 Step-13，但需保持 entity_refs 日志。
+
+    - id: Step-08
+      title: Assets API + 存储接入 + 缩略图 + delete/restore/purge
+      depends_on:
+        - Step-07
+      goal: Asset 可创建/接入（ingest）、列表、获取、软删除、恢复、彻底清除（purge），并且缩略图可向 UI 流式输出。
+      touched_areas:
+        - apps/api/src/app/modules/assets/{router.py,service.py,store_sqlite.py,dto.py,storage.py,thumbs.py}
+        - apps/api/src/app/core/storage.py
+        - tests/test_assets_api.py
+      entry_criteria:
+        - Step-07 已合并。
+        - AIPM_STORAGE_ROOT 可写（默认 ./data/storage）。
+      exit_criteria:
+        - Asset 记录包含不可变字段（id, created_at, asset_type, storage_uri, content_sha256），并支持 ARCH_DIGEST 定义的可变 metadata 字段。
+        - 软删除设置 deleted_at；恢复清除；purge 删除 DB 行并删除相关 blob（受约束限制）。
+        - 缩略图端点可流式输出字节（image/* 或 video/*）并返回正确 content-type。
+        - OpenAPI lock verify 通过。
+      verification:
+        commands:
+          - cmd: bash scripts/verify_openapi_lock.sh
+            expect: 退出码 0。
+          - cmd: pytest -q tests/test_assets_api.py
+            expect: 测试全通过。
+          - cmd: curl -fsS 'http://localhost:7000/api/v1/assets?limit=10&deleted=false'
+            expect: 200 且为 {items,next_cursor}。
+          - cmd: curl -fsSI 'http://localhost:7000/api/v1/assets/<ASSET_ID>/thumb' | grep -i '^content-type:'
+            expect: 返回 content-type header（优选 image/*；允许 fallback）。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+      notes:
+        - 若视频缩略图生成依赖 ffmpeg，则按 ARCH_DIGEST 提供安全 fallback（通用图标）。
+
+    - id: Step-09
+      title: Providers API + driver 接口 + 连接测试
+      depends_on:
+        - Step-08
+      goal: Provider 注册表可用（list/create/update enable/disable），并且 'test connection' 端点可验证配置但不执行完整生成。
+      touched_areas:
+        - apps/api/src/app/modules/providers/{router.py,service.py,store_sqlite.py,dto.py,drivers/*}
+        - apps/api/src/app/core/feature_flags.py
+        - tests/test_providers_api.py
+      entry_criteria:
+        - Step-08 已合并。
+      exit_criteria:
+        - Provider 可创建并切换 enabled/disabled；disabled 的 provider 不可用于 Runs。
+        - test connection 端点成功/失败按契约返回；失败时返回错误信封。
+        - OpenAPI lock verify 通过。
+      verification:
+        commands:
+          - cmd: bash scripts/verify_openapi_lock.sh
+            expect: 退出码 0。
+          - cmd: pytest -q tests/test_providers_api.py
+            expect: 测试全通过。
+          - cmd: curl -fsS http://localhost:7000/api/v1/providers
+            expect: 200 且为分页列表结构。
+          - cmd: curl -fsS -X POST http://localhost:7000/api/v1/providers/<PROVIDER_ID>/test
+            expect: 200 且为 {ok:true,...} 或失败时返回带 request_id 的错误信封。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+      notes:
+        - 'ARCH_DIGEST 默认 feature flags: FF_AUTO_REVIEW=true, FF_LOCAL_PROVIDER=false（除非通过 env 更改）。'
+
+    - id: Step-10
+      title: PromptPacks API（不可变的组装快照）
+      depends_on:
+        - Step-09
+      goal: PromptPack create 组装不可变快照，引用 Project/Series/Shot + Character + Style + 可选输入 Asset，并且 PromptPack 详情可检索。
+      touched_areas:
+        - apps/api/src/app/modules/promptpacks/{router.py,service.py,store_sqlite.py,dto.py}
+        - apps/api/src/app/modules/links/service.py
+        - tests/test_promptpacks_api.py
+      entry_criteria:
+        - Step-09 已合并。
+        - 核心实体已存在（用于引用）：Project/Series/Shot、Character、StyleProfile、Asset。
+      exit_criteria:
+        - PromptPack 为 append-only（无 update 端点）；create 返回快照并带稳定内容哈希（若实现选择提供）。
+        - '按 relationship_lock 创建 Link 关系: promptpack:targets_* 与 promptpack:uses_*。'
+        - OpenAPI lock verify 通过。
+      verification:
+        commands:
+          - cmd: bash scripts/verify_openapi_lock.sh
+            expect: 退出码 0。
+          - cmd: pytest -q tests/test_promptpacks_api.py
+            expect: 测试全通过。
+          - cmd: curl -fsS -X POST http://localhost:7000/api/v1/promptpacks -H 'Content-Type: application/json' -d '{"mode":"t2i","project_id":"<PROJECT_ID>","prompt_text":"hello"}'
+            expect: 200/201 且返回 PromptPack JSON（包含 id、created_at、解析后的引用）。
+          - cmd: curl -fsS http://localhost:7000/api/v1/promptpacks/<PROMPTPACK_ID>
+            expect: 200 且返回快照详情。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+
+    - id: Step-11
+      title: Runs 管线（create/poll/cancel）+ worker loop + 资产创建
+      depends_on:
+        - Step-10
+      goal: 可由 PromptPack 创建 GenerationRun，按锁定异步模式推进状态，可取消，并在成功时产出 Asset(s) 与 Link 证据。
+      touched_areas:
+        - apps/api/src/app/modules/runs/{router.py,service.py,store_sqlite.py,dto.py,worker.py}
+        - apps/api/src/app/modules/assets/service.py
+        - apps/api/src/app/modules/links/service.py
+        - tests/test_runs_pipeline.py
+      entry_criteria:
+        - Step-10 已合并。
+        - 至少存在一个 enabled Provider（可为 mock driver）。
+      exit_criteria:
+        - POST /runs 返回初始状态的 GenerationRun（queued）。
+        - GET /runs/{id} 展示状态推进；cancel 端点对可取消状态生效。
+        - '成功时: 创建 Asset，并建立 asset:produced_by_run + run:uses_promptpack links。'
+        - '日志输出必要事件（run.created, run.status_changed, asset.ingested）。'
+        - OpenAPI lock verify 通过。
+      verification:
+        commands:
+          - cmd: bash scripts/verify_openapi_lock.sh
+            expect: 退出码 0。
+          - cmd: pytest -q tests/test_runs_pipeline.py
+            expect: 测试全通过。
+          - cmd: curl -fsS -X POST http://localhost:7000/api/v1/runs -H 'Content-Type: application/json' -d '{"promptpack_id":"<PROMPTPACK_ID>","provider_id":"<PROVIDER_ID>"}'
+            expect: 200/201 且返回 GenerationRun JSON（含 id 且 status=queued）。
+          - cmd: curl -fsS http://localhost:7000/api/v1/runs/<RUN_ID>
+            expect: 200 且 status 属于 {queued,running,succeeded,failed,cancelled}（名称按契约）。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+      notes:
+        - 实现可对短任务使用 FastAPI BackgroundTasks，对长任务使用轻量轮询 loop（按 ARCH_DIGEST）。
+
+    - id: Step-12
+      title: Reviews API（自动审核 + latest + 手工覆盖 append）
+      depends_on:
+        - Step-11
+      goal: 每个 Asset 可获取 latest review；可追加 auto review；手工 override 创建新的 ReviewResult 记录（append-only）并包含 reason。
+      touched_areas:
+        - apps/api/src/app/modules/reviews/{router.py,service.py,store_sqlite.py,dto.py,auto_review.py}
+        - apps/api/src/app/modules/assets/service.py
+        - tests/test_reviews_api.py
+      entry_criteria:
+        - Step-11 已合并（runs 可创建 assets）。
+        - FF_AUTO_REVIEW 行为已定义且默认按 ARCH_DIGEST。
+      exit_criteria:
+        - 获取某 asset 的 latest review 可用；不存在时返回 404 且符合错误信封。
+        - 手工 override 不覆盖既有 ReviewResult（append-only 语义）。
+        - 创建 Link 关系 asset:has_review。
+        - OpenAPI lock verify 通过。
+      verification:
+        commands:
+          - cmd: bash scripts/verify_openapi_lock.sh
+            expect: 退出码 0。
+          - cmd: pytest -q tests/test_reviews_api.py
+            expect: 测试全通过。
+          - cmd: curl -fsS http://localhost:7000/api/v1/reviews/latest?asset_id=<ASSET_ID>
+            expect: 200 且返回 ReviewResult JSON，或 404 且为错误信封。
+          - cmd: curl -fsS -X POST http://localhost:7000/api/v1/reviews/override -H 'Content-Type: application/json' -d '{"asset_id":"<ASSET_ID>","decision":"accept","reason":"manual"}'
+            expect: 200/201 且返回新的 ReviewResult id（与之前不同）。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+
+    - id: Step-13
+      title: Links 图遍历 + 诊断端点
+      depends_on:
+        - Step-12
+      goal: Link 可按实体列表查询；支持有界深度的图遍历；诊断端点暴露 recent errors 与 last runs 以便调试。
+      touched_areas:
+        - apps/api/src/app/modules/links/{router.py,service.py,store_sqlite.py,dto.py}
+        - apps/api/src/app/modules/diagnostics/{router.py,service.py}
+        - apps/api/src/app/core/logging.py
+        - tests/test_links_and_diagnostics.py
+      entry_criteria:
+        - Step-12 已合并。
+        - 先前步骤在关键动作上会创建 Link 记录（promptpack/run/review/export/import）。
+      exit_criteria:
+        - GET /links 支持按 entity type/id 过滤并返回有界结果。
+        - 图遍历端点强制 max depth 与 max nodes 限制，防止失控查询。
+        - '按 ARCH_DIGEST 存在诊断端点: /api/v1/diagnostics/recent-errors 与 /api/v1/diagnostics/last-runs。'
+        - OpenAPI lock verify 通过。
+      verification:
+        commands:
+          - cmd: bash scripts/verify_openapi_lock.sh
+            expect: 退出码 0。
+          - cmd: pytest -q tests/test_links_and_diagnostics.py
+            expect: 测试全通过。
+          - cmd: curl -fsS 'http://localhost:7000/api/v1/links?entity_type=Asset&entity_id=<ASSET_ID>&limit=50'
+            expect: 200 且返回 Link 分页列表。
+          - cmd: curl -fsS 'http://localhost:7000/api/v1/links/graph?entity_type=Asset&entity_id=<ASSET_ID>&depth=3'
+            expect: 200 且返回有界 graph payload。
+          - cmd: curl -fsS http://localhost:7000/api/v1/diagnostics/recent-errors
+            expect: 200 且返回有界列表。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+
+    - id: Step-14
+      title: 加密导出/导入包 API（export, preview, import）
+      depends_on:
+        - Step-13
+      goal: '端到端可用的加密包导出/导入流程: 创建导出、轮询状态、无需导入的预览（流式解密）、以及导入到目标 project。'
+      touched_areas:
+        - apps/api/src/app/modules/exports/{router.py,service.py,manifest.py,crypto.py,store_sqlite.py,dto.py}
+        - apps/api/src/app/modules/imports/{router.py,service.py,store_sqlite.py,dto.py}
+        - apps/api/src/app/core/crypto.py
+        - tests/test_transfer_encryption.py
+      entry_criteria:
+        - Step-13 已合并。
+        - Export root 存在（AIPM_EXPORT_ROOT 默认 ./data/storage/exports）。
+      exit_criteria:
+        - '导出包格式符合 encrypted_export_package_lock（AES-256-GCM, scrypt KDF, per-blob encryption）。'
+        - 预览解密以流式输出字节，且默认不落盘保存解密后的字节。
+        - '导入状态端点可用，并创建 Link 关系 export:includes_entity 与 import:creates_entity。'
+        - OpenAPI lock verify 通过。
+      verification:
+        commands:
+          - cmd: bash scripts/verify_openapi_lock.sh
+            expect: 退出码 0。
+          - cmd: pytest -q tests/test_transfer_encryption.py
+            expect: 测试全通过。
+          - cmd: curl -fsS -X POST http://localhost:7000/api/v1/exports -H 'Content-Type: application/json' -d '{"scope":"project","project_id":"<PROJECT_ID>","passphrase":"secret"}'
+            expect: 200/201 且返回 export job id + status=queued。
+          - cmd: curl -fsS http://localhost:7000/api/v1/exports/<EXPORT_ID>
+            expect: 200 且状态推进到 completed/failed。
+          - cmd: curl -fsS -X POST http://localhost:7000/api/v1/exports/preview -H 'Content-Type: application/json' -d '{"package_path":"<PATH>","passphrase":"secret"}'
+            expect: 200 且返回可浏览的 manifest 摘要；流式预览端点可返回字节。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+      notes:
+        - 若预览涉及大 blob，应强制 range requests 与服务端 size limits 以保护内存。
+
+    - id: Step-15
+      title: Web 基础（AppShell + 路由骨架 + API client + types）
+      depends_on:
+        - Step-05
+      goal: Web app 在 2000 端口运行，具备 AppShell + 锁定 routes 骨架；API client 支持 request-id 传递与统一错误处理；OpenAPI types 可生成、提交并可校验。
+      touched_areas:
+        - apps/web/package.json
+        - apps/web/src/main.tsx
+        - apps/web/src/app/AppShell.tsx
+        - apps/web/src/routes.tsx
+        - apps/web/src/api/{client.ts,types.ts}
+        - scripts/export_openapi.sh
+      entry_criteria:
+        - 至少 Step-05 已合并（OpenAPI lock 存在）。
+        - API 可在本地运行于 http://localhost:7000。
+      exit_criteria:
+        - 路由按 ui_contract.routes_locked 存在（可为占位页面）。
+        - API client 暴露错误信封，并在 UI 的错误 toast/panel 中显示 request_id。
+        - Type 生成步骤可重复执行，除非 OpenAPI lock 变化否则不产生 diff。
+      verification:
+        commands:
+          - cmd: npm --prefix apps/web ci
+            expect: 退出码 0。
+          - cmd: npm --prefix apps/web run build
+            expect: 退出码 0。
+          - cmd: npm --prefix apps/web run dev -- --port 2000
+            expect: dev server 启动并能服务 '/' 路由。
+          - cmd: curl -fsS http://localhost:2000/ > /dev/null
+            expect: 退出码 0。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+      notes:
+        - 本步骤不实现业务 UI；仅实现骨架页面与共享基础设施。
+        - 确保 router base paths 与 ui_contract.routes_locked 完全一致。
+
+    - id: Step-16
+      title: HomeGallery/AssetsGallery + AssetDetail + InspectorDrawer（详情脚手架）
+      depends_on:
+        - Step-15
+        - Step-08
+      goal: 用户可浏览 assets（网格/列表 + 过滤），打开 InspectorDrawer，并可深链到 /assets/:assetId。
+      touched_areas:
+        - apps/web/src/pages/{HomeGallery.tsx,AssetsGallery.tsx,AssetDetailPage.tsx}
+        - apps/web/src/components/{AssetCard.tsx,InspectorDrawer.tsx}
+        - apps/web/src/api/assets.ts
+        - apps/web/src/state/filters.ts
+        - apps/web/src/routes.tsx
+      entry_criteria:
+        - Step-08 已合并（Assets API 可用）。
+        - Step-15 已合并（web 基线）。
+      exit_criteria:
+        - HomeGallery 与 AssetsGallery 调用 GET /api/v1/assets，支持分页与过滤。
+        - AssetCard 展示 3–6 个关键字段（type, title, tags, review_status, deleted）。
+        - InspectorDrawer 可从 AssetCard 打开；detail tab 展示基础 metadata。
+      verification:
+        commands:
+          - cmd: npm --prefix apps/web run build
+            expect: 退出码 0。
+          - cmd: curl -fsS 'http://localhost:7000/api/v1/assets?limit=1' | head -c 200
+            expect: 有效 JSON 列表响应。
+          - cmd: curl -fsS http://localhost:2000/ > /dev/null
+            expect: 退出码 0；人工检查：gallery 可渲染 assets。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+      notes:
+        - InspectorDrawer 的 trace/review tabs 可先为占位，直到 Step-12/13 的 UI 工作完成。
+
+    - id: Step-17
+      title: GenerateChat 端到端（PromptPack preview -> Run -> status -> results）
+      depends_on:
+        - Step-16
+        - Step-09
+        - Step-10
+        - Step-11
+      goal: 用户可组装 PromptPack、提交 Run、查看状态更新，并在 UI 中查看生成的 Asset(s)。
+      touched_areas:
+        - apps/web/src/pages/GenerateChat.tsx
+        - apps/web/src/api/{promptpacks.ts,runs.ts,providers.ts}
+        - apps/web/src/components/{PromptPackPreview.tsx,RunStatusPanel.tsx}
+        - apps/web/src/routes.tsx
+        - apps/web/src/state/generateForm.ts
+      entry_criteria:
+        - Step-11 已合并（Runs 管线）且 Step-10 已合并（PromptPacks）。
+        - 至少存在一个 enabled Provider（Step-09）。
+        - Step-16 已合并（gallery 基线）。
+      exit_criteria:
+        - 'GenerateChat 提供 4 种模式选择器: t2i/i2i/t2v/i2v（即便 provider 能力有限，也需存在 UI 控件）。'
+        - 提交前 PromptPack preview 展示快照字段。
+        - RunStatusPanel 轮询 GET /runs/{id} 直到终态；结果添加到 gallery。
+      verification:
+        commands:
+          - cmd: npm --prefix apps/web run build
+            expect: 退出码 0。
+          - cmd: curl -fsS http://localhost:7000/api/v1/providers?limit=1
+            expect: 有效列表响应；provider 在 UI 下拉中可见。
+          - cmd: curl -fsS http://localhost:2000/generate > /dev/null
+            expect: 退出码 0；人工检查：可提交 run 并看到 status。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>
+
+    - id: Step-18
+      title: 可追溯性 UX + Providers/Transfer/Series workspace 页面 + 全量验收跑通
+      depends_on:
+        - Step-12
+        - Step-13
+        - Step-14
+        - Step-17
+      goal: UI 实现 Inspector 的 trace + review tabs、Providers 页面、TransferHub 的 export/preview/import、以及 SeriesWorkspace 的关键能力；全量验收清单通过。
+      touched_areas:
+        - apps/web/src/components/InspectorDrawer.tsx
+        - apps/web/src/pages/{ProvidersPage.tsx,TransferHub.tsx,ProjectsPage.tsx,SeriesPage.tsx,SeriesWorkspace.tsx}
+        - apps/web/src/api/{links.ts,reviews.ts,transfer.ts,projects.ts,series.ts,shots.ts}
+        - docs/ACCEPTANCE_RUNBOOK.md
+      entry_criteria:
+        - Step-12/13/14 已合并（reviews、links、transfer APIs）。
+        - Step-17 已合并（generate 流程）。
+      exit_criteria:
+        - InspectorDrawer 的 Trace tab 由 links graph 端点驱动，Review tab 由 latest/override 端点驱动。
+        - TransferHub 支持 export create/status、无需导入的 preview、以及 import create/status。
+        - SeriesWorkspace 支持 shot 排序展示与 asset 引用列表（按 ui_contract mapping）。
+        - 验收 runbook 命令通过（API smoke + web build）。
+      verification:
+        commands:
+          - cmd: npm --prefix apps/web run build
+            expect: 退出码 0。
+          - cmd: bash scripts/gate_all.sh
+            expect: 退出码 0；包含 api smoke、openapi lock verify、web build gates。
+          - cmd: curl -fsS http://localhost:7000/api/v1/links?limit=1
+            expect: 有效列表响应。
+          - cmd: curl -fsS http://localhost:7000/api/v1/exports?limit=1 || true
+            expect: 若 list 端点存在则返回分页列表；否则从 gate 中移除并依赖 status 端点。
+      rollback:
+        strategy: 已合并的提交优先用 git revert；仅对未 push 的本地工作使用 git reset --hard。
+        commands:
+          - git revert <merge_commit_sha>

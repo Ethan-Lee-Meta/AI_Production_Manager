@@ -1,0 +1,692 @@
+ARCH_DIGEST:
+  meta:
+    arch_name: "AI Video & Image Production Manager — ARCH_DIGEST"
+    based_on_spec:
+      spec_name: "AI Video & Image Production Manager"
+      input_file: "AI_SPECDIGEST_AI Video & Image Production Manager.yaml"
+      input_sha256: "e397e6abf65fac20d288ce60a75b229d3571e3ef3fd4f304ce8176b31162a748"
+      governing_priorities:
+        - "P0: Align to AI_SPECDIGEST scope/contracts/acceptance"
+        - "P1: Minimal complexity + composable parallel work"
+        - "P2: Rollbackable + testable + evidence chain"
+        - "P3: API-first (contract locked before implementation)"
+        - "P4: Ports/dirs/entities/fields locked unless CR-L2"
+    non_negotiables_locked:
+      scope_in_ids: ["IN-01","IN-02","IN-03","IN-04","IN-05","IN-06","IN-07","IN-08","IN-09","IN-10"]
+      scope_out_ids: ["OUT-01","OUT-02","OUT-03","OUT-04","OUT-05"]
+      invariants:
+        - "Single-machine, single-user (no auth/RBAC in this phase)"
+        - "No NLE: Shot is curation by references only (no rendering/timeline compositing)"
+        - "Default save all generated assets + traceability evidence chain"
+        - "PromptPack + GenerationRun + ReviewResult are append-only evidence nodes (no in-place edits)"
+        - "Soft-delete by default (restore possible), hard purge explicit"
+        - "Export package must support encryption + preview-without-import (streaming decrypt) + import migration"
+
+  stack_lock:
+    backend:
+      language: "Python"
+      python_version: "3.11.9"
+      framework:
+        name: "FastAPI"
+        version: "0.115.6"
+      server:
+        name: "uvicorn"
+        version: "0.30.6"
+      data_layer:
+        orm:
+          name: "SQLModel"
+          version: "0.0.22"
+        migrations:
+          name: "Alembic"
+          version: "1.13.3"
+      http_client:
+        name: "httpx"
+        version: "0.27.2"
+      crypto:
+        name: "cryptography"
+        version: "43.0.3"
+      media_util:
+        image:
+          name: "Pillow"
+          version: "10.4.0"
+        video:
+          tool: "ffmpeg"
+          version: "6.1.1"
+          note: "Optional dependency; if unavailable, video thumbnails fall back to generic icon."
+      packaging:
+        archive:
+          tool: "zipfile (stdlib)"
+          note: "Package format is ZIP container with manifest + encrypted blobs (AES-GCM via cryptography)."
+      dev_tooling:
+        formatter:
+          name: "ruff"
+          version: "0.7.3"
+        typing:
+          name: "mypy"
+          version: "1.13.0"
+        tests:
+          name: "pytest"
+          version: "8.3.3"
+    frontend:
+      language: "TypeScript"
+      node_version: "20.11.1"
+      package_manager: "npm"
+      framework:
+        name: "React"
+        version: "18.2.0"
+      bundler:
+        name: "Vite"
+        version: "5.4.10"
+      routing:
+        name: "react-router-dom"
+        version: "6.26.2"
+      state_and_fetch:
+        name: "swr"
+        version: "2.2.5"
+      forms_and_validation:
+        name: "zod"
+        version: "3.23.8"
+      styling:
+        name: "TailwindCSS"
+        version: "3.4.15"
+      openapi_types:
+        generator:
+          name: "openapi-typescript"
+          version: "7.5.2"
+    containerization:
+      docker_engine: ">= 24"
+      compose: ">= 2.20"
+
+  ports_lock:
+    local:
+      web_dev_server: 2000
+      api_server: 7000
+    docker:
+      web_host: 2000
+      web_container: 2000
+      api_host: 7000
+      api_container: 7000
+    reserved_notes:
+      - "If additional internal ports are needed later (e.g., worker), they must be introduced via CR-L2."
+      - "Providers are external and not port-locked here."
+
+  directory_contract:
+    repo_tree: |-
+      .
+      ├─ apps/
+      │  ├─ api/
+      │  │  ├─ src/
+      │  │  │  ├─ app/
+      │  │  │  │  ├─ main.py
+      │  │  │  │  ├─ core/                # config, logging, errors, request-id, health
+      │  │  │  │  ├─ db/                  # engine/session/migrations
+      │  │  │  │  ├─ modules/
+      │  │  │  │  │  ├─ projects/
+      │  │  │  │  │  ├─ series/
+      │  │  │  │  │  ├─ shots/
+      │  │  │  │  │  ├─ assets/
+      │  │  │  │  │  ├─ characters/
+      │  │  │  │  │  ├─ styles/
+      │  │  │  │  │  ├─ promptpacks/
+      │  │  │  │  │  ├─ runs/
+      │  │  │  │  │  ├─ reviews/
+      │  │  │  │  │  ├─ providers/
+      │  │  │  │  │  ├─ exports/
+      │  │  │  │  │  └─ links/
+      │  │  │  │  └─ workers/             # background jobs (poll provider, review, export)
+      │  │  │  └─ tests/
+      │  │  └─ pyproject.toml
+      │  └─ web/
+      │     ├─ src/
+      │     │  ├─ app/                    # layout + routing shell
+      │     │  ├─ pages/                  # Home/Generate/Projects/Assets/Export
+      │     │  ├─ components/             # gallery, inspector drawer, forms
+      │     │  ├─ api/                    # typed client (generated types + thin fetch wrapper)
+      │     │  └─ styles/
+      │     ├─ index.html
+      │     ├─ vite.config.ts
+      │     └─ package.json
+      ├─ contracts/
+      │  └─ openapi.lock.yaml             # exported + reviewed; API-first source for FE typing
+      ├─ scripts/
+      │  ├─ export_openapi.sh
+      │  ├─ dev_up.sh
+      │  └─ docker_up.sh
+      ├─ data/
+      │  ├─ app.db                        # SQLite
+      │  ├─ storage/
+      │  │  ├─ assets/                    # binary payloads (images/videos)
+      │  │  ├─ thumbs/                    # derived thumbnails
+      │  │  └─ exports/                   # encrypted export packages
+      │  └─ logs/
+      ├─ tmp/                             # ephemeral working files (safe to delete)
+      ├─ docker-compose.yml
+      └─ docs/
+         └─ ARCH_DIGEST.lock.yaml         # this document committed as lock
+    allow_edit_and_create_within:
+      - "apps/api/**"
+      - "apps/web/**"
+      - "contracts/**"
+      - "scripts/**"
+      - "docs/**"
+      - "docker-compose.yml"
+    forbidden_without_cr_l2:
+      - "Add new top-level directories outside: apps/, contracts/, scripts/, docs/, data/, tmp/"
+      - "Change any locked ports"
+      - "Rename locked modules or entity names"
+      - "Change API field names once in contracts/openapi.lock.yaml"
+    data_dirs_notes:
+      - "data/** and tmp/** are runtime artifacts and not relied upon as source-of-truth for code."
+      - "Binary assets stored under data/storage/assets; DB stores metadata + pointers."
+
+  runtime_and_env:
+    env_vars:
+      - name: "AIPM_ENV"
+        required: false
+        default: "local"
+      - name: "AIPM_API_HOST"
+        required: false
+        default: "0.0.0.0"
+      - name: "AIPM_API_PORT"
+        required: false
+        default: "7000"
+      - name: "AIPM_WEB_PORT"
+        required: false
+        default: "2000"
+      - name: "AIPM_DATABASE_URL"
+        required: true
+        default: "sqlite:///./data/app.db"
+      - name: "AIPM_STORAGE_ROOT"
+        required: true
+        default: "./data/storage"
+      - name: "AIPM_EXPORT_ROOT"
+        required: true
+        default: "./data/storage/exports"
+      - name: "AIPM_THUMBS_ROOT"
+        required: true
+        default: "./data/storage/thumbs"
+      - name: "AIPM_REQUEST_ID_HEADER"
+        required: false
+        default: "X-Request-Id"
+      - name: "AIPM_PROVIDER_POLL_INTERVAL_SEC"
+        required: false
+        default: "2"
+      - name: "AIPM_REVIEW_SAMPLING_RATE"
+        required: false
+        default: "0.05"
+      - name: "AIPM_FFMPEG_PATH"
+        required: false
+        default: "ffmpeg"
+    startup_commands:
+      local_dev:
+        api: "cd apps/api && python -m uvicorn app.main:app --host 0.0.0.0 --port 7000 --reload"
+        web: "cd apps/web && npm ci && npm run dev -- --host 0.0.0.0 --port 2000"
+        lock_openapi: "bash ./scripts/export_openapi.sh  # writes contracts/openapi.lock.yaml"
+      docker:
+        up: "docker compose up --build"
+        down: "docker compose down -v"
+      tests:
+        api: "cd apps/api && pytest -q"
+        web: "cd apps/web && npm run build"
+      smoke:
+        health: "curl -fsS http://localhost:7000/health"
+        openapi: "curl -fsS http://localhost:7000/openapi.json > /dev/null"
+    background_execution_model:
+      minimal_viable:
+        - "In-process background tasks via FastAPI BackgroundTasks for short jobs"
+        - "Dedicated lightweight polling loop in apps/api/app/workers for long-running provider jobs"
+      note:
+        - "No external queue (Redis/Celery) in this phase to satisfy P1 minimal complexity."
+
+  data_model_lock:
+    database:
+      engine: "SQLite"
+      file_path: "./data/app.db"
+      sqlite_pragmas:
+        journal_mode: "WAL"
+        synchronous: "NORMAL"
+        foreign_keys: "ON"
+      time_source: "UTC"
+      id_strategy: "uuid4 string (lowercase)"
+    entity_catalog_locked:
+      Project:
+        purpose: "Top-level container and export/import boundary."
+        fields_immutable: ["id", "created_at"]
+        fields_mutable: ["name", "description", "deleted_at"]
+      Series:
+        purpose: "Project sub-container for shot sequences and curation."
+        fields_immutable: ["id", "project_id", "created_at"]
+        fields_mutable: ["name", "order_index", "deleted_at"]
+      Shot:
+        purpose: "Ordered shot node; references assets (no editing/rendering)."
+        fields_immutable: ["id", "series_id", "created_at"]
+        fields_mutable: ["name", "order_index", "notes", "deleted_at"]
+      Asset:
+        purpose: "Generated image/video; default saved; traceable."
+        fields_immutable:
+          - "id"
+          - "created_at"
+          - "asset_type"            # image|video
+          - "storage_uri"           # points to on-disk blob
+          - "content_sha256"        # computed at ingest
+        fields_mutable:
+          - "title"
+          - "tags"
+          - "deleted_at"
+          - "primary_thumb_uri"
+          - "metadata_json"
+      Character:
+        purpose: "Face-consistency anchor with reference face set + thresholds."
+        fields_immutable: ["id", "created_at"]
+        fields_mutable: ["name", "description", "thresholds_json", "deleted_at"]
+      StyleProfile:
+        purpose: "Style anchor with reference examples + thresholds."
+        fields_immutable: ["id", "created_at"]
+        fields_mutable: ["name", "description", "thresholds_json", "deleted_at"]
+      PromptPack:
+        purpose: "Prompt assembly snapshot (append-only)."
+        immutability: "STRICT_IMMUTABLE"
+        fields_immutable:
+          - "id"
+          - "created_at"
+          - "mode"                 # t2i|i2i|t2v|i2v
+          - "prompt_text"
+          - "negative_prompt_text"
+          - "params_json"
+          - "inputs_json"          # references (images/scripts/etc) via Link table
+          - "source_digest"        # deterministic digest of assembled prompt+params
+        fields_mutable: ["label"]
+      GenerationRun:
+        purpose: "Provider execution record (append-only evidence)."
+        immutability: "APPEND_ONLY"
+        fields_immutable:
+          - "id"
+          - "created_at"
+          - "provider_id"
+          - "promptpack_id"
+          - "status"               # queued|running|succeeded|failed|canceled
+          - "request_json"
+        fields_append_only:
+          - "events_jsonl_uri"
+          - "response_summary_json"
+          - "ended_at"
+          - "error_json"
+      ReviewResult:
+        purpose: "Automated + manual sampling review record (append-only evidence)."
+        immutability: "APPEND_ONLY"
+        fields_immutable:
+          - "id"
+          - "created_at"
+          - "asset_id"
+          - "policy_version"
+          - "auto_scores_json"
+          - "auto_decision"        # pass|fail|needs_sampling
+        fields_append_only:
+          - "manual_override"      # true|false
+          - "manual_decision"
+          - "manual_reason"
+          - "reviewed_at"
+      Provider:
+        purpose: "Pluggable execution target (HTTP or local workflow)."
+        fields_immutable: ["id", "created_at", "provider_type"]  # http|local
+        fields_mutable: ["name", "endpoint_url", "auth_ref", "config_json", "is_enabled"]
+      Link:
+        purpose: "Single source of truth for cross-object relationships and traceability graph."
+        immutability: "APPEND_ONLY"
+        fields_immutable:
+          - "id"
+          - "created_at"
+          - "src_type"
+          - "src_id"
+          - "rel"
+          - "dst_type"
+          - "dst_id"
+          - "meta_json"
+    relationship_lock:
+      core_fk_edges:
+        - "Series.project_id -> Project.id"
+        - "Shot.series_id -> Series.id"
+        - "GenerationRun.promptpack_id -> PromptPack.id"
+        - "ReviewResult.asset_id -> Asset.id"
+      link_relations_locked:
+        - "project:has_series"
+        - "series:has_shot"
+        - "shot:uses_asset"            # meta.order_index required for shot sequencing
+        - "asset:produced_by_run"
+        - "run:uses_promptpack"
+        - "promptpack:targets_project"
+        - "promptpack:targets_series"
+        - "promptpack:targets_shot"
+        - "promptpack:uses_character"
+        - "promptpack:uses_style"
+        - "promptpack:uses_input_asset" # for i2i/i2v
+        - "asset:has_review"
+        - "export:includes_entity"
+        - "import:creates_entity"
+    deletion_and_restore_rules:
+      default: "soft_delete"
+      soft_delete_field: "deleted_at"
+      restore_allowed_for: ["Project","Series","Shot","Asset","Character","StyleProfile"]
+      hard_purge:
+        allowed_only_via: "explicit purge endpoint"
+        constraints:
+          - "Cannot purge if referenced by non-deleted entities unless cascade policy explicitly chosen."
+    evidence_chain_rules:
+      - "PromptPack/GenerationRun/ReviewResult/Link must never be updated-in-place; only append new records or create new versions."
+      - "Any manual override must be recorded as append-only fields on ReviewResult (or new ReviewResult record) with reason."
+
+  api_contract_addendum:
+    base:
+      api_prefix: "/api"
+      versioning: "URL-based v1: /api/v1/* (locked)"
+      content_type: "application/json; charset=utf-8"
+    request_id:
+      header_in: "X-Request-Id"
+      header_out: "X-Request-Id"
+      generation: "If missing, server generates ULID-like 26c string (server side) and returns it."
+    error_envelope_locked:
+      schema:
+        error:
+          code: "string"
+          message: "string"
+          details: "object|null"
+          request_id: "string"
+      http_mapping:
+        validation: 422
+        not_found: 404
+        conflict: 409
+        unauthorized: 401   # reserved, though auth not in scope
+        server_error: 500
+    pagination_locked:
+      list_query_params:
+        limit:
+          type: "int"
+          default: 50
+          max: 200
+        cursor:
+          type: "string|null"
+          meaning: "opaque keyset cursor (base64 of last_item.sort_tuple)"
+        q:
+          type: "string|null"
+          meaning: "optional search keyword"
+        filters:
+          type: "object via query params"
+          examples: ["project_id","series_id","shot_id","asset_type","review_status","deleted"]
+      response_shape:
+        items: "array"
+        next_cursor: "string|null"
+        total_hint: "int|null (optional; omitted by default for performance)"
+    async_jobs_locked:
+      pattern:
+        - "Create run -> returns GenerationRun (queued)"
+        - "Poll run status -> GET /runs/{id}"
+        - "On success -> assets created and linked"
+    endpoints_minimum_set_locked:
+      health:
+        - "GET /health"
+      openapi:
+        - "GET /openapi.json"
+      projects:
+        - "CRUD + list"
+      series:
+        - "CRUD + list; requires project_id"
+      shots:
+        - "CRUD + list; requires series_id"
+      assets:
+        - "list + detail + soft delete + restore + purge"
+        - "thumb fetch (stream binary) for UI"
+      promptpacks:
+        - "create (assemble snapshot) + detail"
+      runs:
+        - "create from promptpack + poll status + cancel"
+      reviews:
+        - "get latest for asset + manual override append"
+      providers:
+        - "list + create/update enable/disable + test connection"
+      links:
+        - "list links by entity + graph traversal (bounded depth)"
+      exports_imports:
+        - "export create + export status"
+        - "preview open package (no import) + stream decrypted preview bytes"
+        - "import create + import status"
+
+  ui_contract:
+    layout:
+      shell: "AppShell"
+      rules_locked:
+        - "Primary navigation items <= 5"
+        - "Core flows within <= 2 navigation depth"
+        - "Asset detail uses InspectorDrawer by default (page fallback allowed)"
+      main_regions:
+        - "Sidebar (primary nav)"
+        - "Topbar (global search + quick actions)"
+        - "MainContent"
+        - "InspectorDrawer (details/trace panel)"
+    primary_nav_locked:
+      - { id: "nav-home", label: "Home", route: "/" }
+      - { id: "nav-generate", label: "Generate", route: "/generate" }
+      - { id: "nav-projects", label: "Projects", route: "/projects" }
+      - { id: "nav-assets", label: "Assets", route: "/assets" }
+      - { id: "nav-transfer", label: "Export/Import", route: "/transfer" }
+    routes_locked:
+      - route: "/"
+        page: "HomeGallery"
+        skeleton:
+          - "Gallery grid/list toggle"
+          - "Filters: type(image/video), project/series/shot, review status, deleted toggle"
+          - "AssetCard shows 3–6 key fields"
+          - "Click opens InspectorDrawer with trace tabs"
+      - route: "/generate"
+        page: "GenerateChat"
+        skeleton:
+          - "Mode selector: t2i/i2i/t2v/i2v"
+          - "Prompt input (free text) + optional script/shot context"
+          - "Attach input asset for i2i/i2v"
+          - "Pick Project/Series/Shot + Character + Style"
+          - "Assemble Preview (PromptPack snapshot view)"
+          - "Submit -> Run status panel + resulting asset cards"
+      - route: "/projects"
+        page: "ProjectList"
+        skeleton:
+          - "Create Project"
+          - "Project cards -> open ProjectWorkspace"
+      - route: "/projects/:projectId"
+        page: "ProjectWorkspace"
+        skeleton:
+          - "Tabs: Series | Characters | Styles"
+          - "Series list with ordering"
+      - route: "/projects/:projectId/series/:seriesId"
+        page: "SeriesWorkspace"
+        skeleton:
+          - "Shot list ordered"
+          - "Shot detail drawer: referenced assets list (ordered)"
+          - "Add existing assets to shot (reference only)"
+      - route: "/assets"
+        page: "AssetsGallery"
+        skeleton:
+          - "Same as Home, with more filters + bulk actions (soft delete/restore)"
+      - route: "/assets/:assetId"
+        page: "AssetDetailPage"
+        note: "Used when deep-linking; otherwise prefer InspectorDrawer."
+      - route: "/transfer"
+        page: "TransferHub"
+        skeleton:
+          - "Export wizard: choose scope (Project/Series) + encryption passphrase -> create package"
+          - "Package list + status"
+          - "Preview package (no import): select package file + passphrase -> browse contents"
+          - "Import wizard: select package + passphrase + target project -> migrate"
+    inspector_drawer_tabs_locked:
+      - "Overview (key fields + preview)"
+      - "Trace (graph nodes: PromptPack -> Run -> Review -> Links)"
+      - "Relations (Project/Series/Shot/Character/Style)"
+      - "Runs & Reviews (history, manual override)"
+    ui_acceptance_mapping:
+      - acceptance_id: "AC-01"
+        coverage: ["HomeGallery + AssetCard fields + InspectorDrawer detail"]
+      - acceptance_id: "AC-02"
+        coverage: ["GenerateChat t2i -> PromptPack -> Run -> Asset -> Trace tab"]
+      - acceptance_id: "AC-03"
+        coverage: ["GenerateChat mode selector covers 4 modes"]
+      - acceptance_id: "AC-04"
+        coverage: ["AssetDetail traceability to PromptPack/Run/Review/Relations"]
+      - acceptance_id: "AC-05"
+        coverage: ["SeriesWorkspace shot ordering + asset reference list + export curation list"]
+      - acceptance_id: "AC-06"
+        coverage: ["Auto review + sampling panel + override evidence"]
+      - acceptance_id: "AC-07"
+        coverage: ["Export/Preview/Import flows"]
+      - acceptance_id: "AC-08"
+        coverage: ["Soft delete + restore + purge confirmation"]
+
+  observability:
+    health_check:
+      endpoint: "/health"
+      response_locked:
+        status: "ok|degraded"
+        version: "string"
+        db: "ok|error"
+        storage: "ok|error"
+        last_error_summary: "string|null"
+    logging:
+      format: "jsonl"
+      required_fields_locked:
+        - "ts"
+        - "level"
+        - "request_id"
+        - "method"
+        - "path"
+        - "status"
+        - "latency_ms"
+        - "event"
+        - "entity_refs"
+      pii_policy: "Do not log raw prompts by default; log promptpack.source_digest + lengths; enable debug explicitly."
+    audit_events_locked:
+      - "promptpack.created"
+      - "run.created"
+      - "run.status_changed"
+      - "asset.ingested"
+      - "review.auto_completed"
+      - "review.manual_override"
+      - "link.created"
+      - "export.created"
+      - "export.completed"
+      - "preview.opened"
+      - "import.created"
+      - "import.completed"
+      - "delete.soft"
+      - "delete.restore"
+      - "delete.purge"
+    diagnostics_minimum:
+      - "GET /api/v1/diagnostics/recent-errors (bounded list)"
+      - "GET /api/v1/diagnostics/last-runs (bounded list)"
+
+  integration_strategy:
+    goal: "Enable parallel, low-conflict development across windows and safe merges."
+    module_boundaries_locked:
+      api_modules:
+        - "projects, series, shots (organization)"
+        - "assets (library + storage + thumbnails)"
+        - "promptpacks (immutable assembly snapshots)"
+        - "runs (provider execution + polling worker)"
+        - "reviews (auto review + sampling + override evidence)"
+        - "providers (registry + drivers: http/local)"
+        - "links (traceability graph)"
+        - "exports (encrypt package + manifest + streaming preview)"
+        - "imports (migrate + preserve link/evidence)"
+      web_modules:
+        - "Home/Assets gallery"
+        - "Generate"
+        - "Projects/Series/Shot workspace"
+        - "Transfer hub (export/preview/import)"
+        - "Inspector drawer (trace/relations/runs)"
+    dependency_order_locked:
+      - step: "S0 Repo + Stack bootstrap"
+        depends_on: []
+      - step: "S1 Data model + migrations (locked entities + Link)"
+        depends_on: ["S0"]
+      - step: "S2 API contract v1 exported to contracts/openapi.lock.yaml"
+        depends_on: ["S1"]
+      - step: "S3 UI shell + routes skeleton (no business logic)"
+        depends_on: ["S2"]
+      - step: "S4 Asset library list/detail + soft delete/restore"
+        depends_on: ["S2","S3"]
+      - step: "S5 PromptPack assembly + 4 generation entrypoints + Run polling"
+        depends_on: ["S2","S3"]
+      - step: "S6 Traceability graph (links + inspector trace)"
+        depends_on: ["S4","S5"]
+      - step: "S7 Auto review + sampling + manual override evidence"
+        depends_on: ["S5","S6"]
+      - step: "S8 Export/Preview/Import (encrypted package + streaming decrypt)"
+        depends_on: ["S1","S6"]
+    merge_policy:
+      - "Each step lands behind a feature flag if it touches UI navigation or introduces incomplete flows."
+      - "No cross-step refactors; only additive changes unless CR-L2."
+      - "Contracts are updated only by: export_openapi.sh + explicit review; FE regenerates types from lock."
+    feature_flags_locked:
+      - name: "FF_TRANSFER_PREVIEW"
+        default: false
+        purpose: "Enable preview-without-import UI + endpoints once streaming decrypt is stable."
+      - name: "FF_AUTO_REVIEW"
+        default: true
+        purpose: "Auto review pipeline; can be disabled if provider outputs are unstable."
+      - name: "FF_LOCAL_PROVIDER"
+        default: false
+        purpose: "Enable local workflow execution driver; default off for safety."
+    rollback_strategy:
+      - "DB migrations are reversible (down revisions) for each step."
+      - "Soft delete by default prevents data loss during early iterations."
+      - "Feature flags allow disabling partial modules without code removal."
+    acceptance_evidence_chain:
+      - "Every acceptance criterion must map to: endpoint(s) + UI route + test/smoke command + observable log event."
+
+  encrypted_export_package_lock:
+    format_name: "AIPM-PACKAGE"
+    container: "ZIP"
+    manifest_path: "manifest.json"
+    encryption:
+      algorithm: "AES-256-GCM"
+      key_derivation: "scrypt"
+      key_storage_rule: "Key is NEVER stored in package; only salt+params are stored."
+      per_blob_encryption: true
+      streaming_preview: "Server decrypts on-the-fly and streams bytes to UI; decrypted bytes are not persisted by default."
+    required_manifest_sections:
+      - "package_meta (format_version, created_at, scope, counts)"
+      - "kdf_params (salt, n, r, p)"
+      - "index (entities list + their IDs + types)"
+      - "blobs (encrypted file entries: asset blobs, thumbs, events)"
+      - "links (trace graph edges required to rebuild relationships)"
+    import_rules:
+      - "Import creates new Project (or maps into target) while preserving original IDs via id_map table."
+      - "All Link edges are recreated; evidence nodes preserved as immutable history."
+
+  self_check:
+    contract_alignment:
+      - requirement: "IN-01 Asset library (grid/list, default save, soft delete)"
+        architecture_support: ["Asset entity + storage_root + gallery routes + assets endpoints + deletion rules"]
+        verification: ["AC-01, AC-08", "curl list assets", "UI HomeGallery/AssetsGallery"]
+      - requirement: "IN-02 Traceability and reverse traversal"
+        architecture_support: ["Link table + inspector trace + graph endpoints"]
+        verification: ["AC-04", "GET /links?entity=Asset", "Inspector Trace tab"]
+      - requirement: "IN-03 Project→Series→Shot + shot ordering + references"
+        architecture_support: ["Project/Series/Shot entities + shot:uses_asset link with order_index"]
+        verification: ["AC-05", "SeriesWorkspace shows ordered shots and referenced assets"]
+      - requirement: "IN-04 4 generation modes"
+        architecture_support: ["PromptPack.mode + GenerateChat mode selector + runs create"]
+        verification: ["AC-03", "Create PromptPack for t2i/i2i/t2v/i2v"]
+      - requirement: "IN-06 Auto pass + sampling"
+        architecture_support: ["ReviewResult auto_decision + sampling rate + manual override evidence"]
+        verification: ["AC-06", "Review endpoints + audit logs"]
+      - requirement: "IN-09 Encrypted export + preview-without-import + import"
+        architecture_support: ["AIPM-PACKAGE format + streaming decrypt endpoints + TransferHub"]
+        verification: ["AC-07", "Create export -> preview -> import"]
+    simplicity:
+      checks:
+        - "No external queue/services required (single-process workers)."
+        - "One DB (SQLite) + file storage; no object store/cloud."
+        - "Link table is the single graph mechanism; avoids bespoke join tables proliferation."
+    stability:
+      locks_confirmed:
+        - "Ports locked: 2000/7000"
+        - "Directories locked: apps/api, apps/web, contracts, scripts, docs"
+        - "Entities and immutability locked; changes require CR-L2"
+        - "API contract locked via contracts/openapi.lock.yaml"

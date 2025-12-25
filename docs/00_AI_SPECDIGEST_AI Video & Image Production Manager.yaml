@@ -1,0 +1,356 @@
+AI_SPECDIGEST:
+  meta:
+    spec_name: "AI Video & Image Production Manager"
+    spec_status: "FROZEN"
+    version: "v1.0"
+    language: "zh-CN"
+    created_at: "2025-12-25"
+    change_policy:
+      immutable: true
+      how_to_change: "必须产生新版本（v1.1, v2.0…），旧版本保持不可更改；任何新增/删减 scope 或 acceptance_criteria 均视为新版本。"
+      rationale: "作为跨轮对话的单一事实源（SSOT），用于后续 ARCH/DEV/QA 角色对齐。"
+
+  human_readable_doc:
+    overview:
+      purpose: >
+        本系统用于端到端管理 AI 驱动的视频与图像生产。系统通过大模型对话分析需求并组装提示词（文生图/图生图/文生视频/图生视频），
+        通过可扩展 Provider HTTP API 与本地工作流（如 ComfyUI）执行生成；对生成结果进行角色脸一致、风格一致与质量审核（量化阈值，
+        自动通过+抽检）；将资产、提示词、角色设定、脚本、分镜与生成/审核记录纳入可追溯证据链；支持按分镜头顺序进行素材编排与引用关系
+        （不做剪辑合成）；并以可加密目录包形式导出，实现不导入即可浏览/预览（流式解密）与导入新项目迁移的闭环。
+      top_priorities:
+        - "更稳一致：角色脸一致/风格一致优先"
+        - "资产与关系管理：提示词、项目、系列、图片、视频及其关系可追溯"
+      deployment_mode: "单机单用户（本期不做多用户/权限）"
+
+    key_entities_conceptual:
+      note: "仅为业务概念层，用于需求对齐；不定义具体技术架构细节。"
+      entities:
+        - name: "Project"
+          description: "项目级容器，承载整体资产、系列、规则与导入/导出边界。"
+        - name: "Series"
+          description: "项目下的系列容器，承载分镜（Shot）序列及素材编排。"
+        - name: "Shot"
+          description: "分镜/镜头节点，维护顺序与素材引用关系。"
+        - name: "Asset"
+          description: "生成产物（图片或视频），默认入库；可删除（软删除）。"
+        - name: "Character"
+          description: "角色设定，维护脸一致参考集合与阈值规则。"
+        - name: "StyleProfile"
+          description: "风格基准，允许绑定参考图/样例资产与阈值规则。"
+        - name: "PromptPack"
+          description: "提示词组装结果快照（不可变），可复制再编辑形成新版本。"
+        - name: "GenerationRun"
+          description: "一次生成调用的记录（请求/响应摘要、状态、耗时等），属于证据链节点。"
+        - name: "ReviewResult"
+          description: "一次审核记录（量化分数、结论、原因、人工覆写理由等），属于证据链节点。"
+        - name: "Provider"
+          description: "可扩展的生成执行方（HTTP API 或本地工作流触发）。"
+        - name: "EvidenceChain"
+          description: "由需求输入→提示词→生成→审核→关联归档→编排→导出/导入组成的可追溯链路。"
+
+    core_user_experiences:
+      home_page_asset_gallery:
+        description: >
+          首页以网格/列表排版展示已有图片与视频资产，并在资产卡片上展示关键字段；
+          点击进入详情可查看完整关联信息与追溯证据链。
+        low_nesting_principle: "核心路径在不超过 2 层导航深度下完成（主页/入口 + 详情抽屉或详情页）。"
+      chat_like_generation:
+        description: >
+          提供类似聊天窗口的单次生成体验：用户输入需求（可含脚本/分镜描述/参考图），系统组装提示词并触发生成；
+          结果默认保存到资产库，可删除。
+      traceability_and_relationships:
+        description: >
+          每个资产可查看并追溯其提示词快照、关联项目/系列/Shot、角色与风格引用、生成记录、审核记录与结论；
+          支持从任一节点反向追溯上游输入与版本。
+      shot_based_curation:
+        description: >
+          只做素材编排与引用关系：按 Shot 顺序引用 0..N 个素材（图/视频），输出编排清单；
+          不做剪辑合成、转场、字幕、音轨与渲染输出。
+      encrypted_export_and_migration:
+        description: >
+          支持将项目/系列导出为可加密目录包；导出包无需导入即可浏览/预览（流式解密）；
+          也可导入到新项目完成迁移且保留关联关系与证据链一致性。
+
+    business_logic_defaults:
+      goals_and_metrics:
+        primary_goals:
+          - "角色脸一致与风格一致稳定性优先"
+          - "资产/提示词/项目/系列/分镜/生成/审核的关系管理与可追溯证据链"
+        success_metrics_guidance:
+          note: "指标值由执行阶段落地细化；本规范冻结指标类型与方向。"
+          examples:
+            - "一致性通过率（按阈值判定 overall_pass 的比例）"
+            - "抽检发现问题率（抽检队列中被打回的比例）"
+            - "生成到可用资产的平均时间（从提交生成到审核通过）"
+      auto_pass_and_sampling:
+        mode: "自动通过 + 抽检"
+        sampling_default: "通过项固定比例抽检 + 新角色/新风格提高抽检比例"
+        default_sampling_rate: 0.05
+      scoring_and_thresholds:
+        required_outputs:
+          - "face_consistency_score"
+          - "style_consistency_score"
+          - "quality_score"
+          - "overall_pass"
+          - "reasons[]"
+        threshold_granularity_default:
+          - "Project 全局默认阈值"
+          - "Series 可覆写阈值"
+          - "Character 与/或 StyleProfile 可覆写阈值"
+      immutability_and_overrides:
+        prompt_pack: "每次组装生成一个不可变 PromptPack 快照；复制编辑产生新版本。"
+        evidence_chain: "生成记录与审核记录不可篡改；只能追加更正记录（含人工覆写原因）。"
+        human_override: "允许人工将失败标记为通过或将通过打回；必须填写原因并入证据链。"
+      deletion_policy:
+        default: "软删除（回收站）+ 可清空"
+        rationale: "避免误删导致证据链断裂"
+
+    exclusions_summary:
+      not_in_scope:
+        - "多用户/权限/RBAC/协作"
+        - "NLE 级剪辑合成（转场、字幕、音轨、时间线渲染等）"
+        - "模型训练/微调/LoRA 训练管理"
+        - "资产云端同步/共享库"
+        - "复杂项目管理（排期、工时、任务看板等）"
+
+  yaml_spec:
+    scope:
+      in:
+        - id: IN-01
+          name: "资产库管理（图/视频）"
+          details:
+            - "生成结果默认保存到资产库"
+            - "支持删除（默认软删除）与回收站清空"
+            - "支持网格/列表排版展示"
+        - id: IN-02
+          name: "资产关联信息展示与追溯"
+          details:
+            - "每个资产可查看关联提示词、项目/系列/Shot、角色/风格、生成记录、审核结果"
+            - "支持从证据链节点反向追溯到上游输入"
+        - id: IN-03
+          name: "项目/系列/分镜（Shot）组织与引用关系"
+          details:
+            - "至少支持 Project → Series → Shot 的组织"
+            - "Shot 维护顺序与素材引用"
+        - id: IN-04
+          name: "四类生成入口（聊天式体验）"
+          details:
+            - "文生图"
+            - "图生图"
+            - "文生视频"
+            - "图生视频"
+            - "生成后产物入库并可追溯"
+        - id: IN-05
+          name: "Provider 扩展与本地工作流执行（概念能力）"
+          details:
+            - "统一 Provider HTTP API 调用外部/远程生成服务"
+            - "支持触发本地工作流（如 ComfyUI）执行生成"
+        - id: IN-06
+          name: "一致性与质量审核（量化阈值）"
+          details:
+            - "输出 face/style/quality 分数与 overall_pass"
+            - "自动通过 + 抽检"
+            - "支持人工覆写并入证据链"
+        - id: IN-07
+          name: "证据链（Traceability）"
+          details:
+            - "对话输入、提示词组装、生成请求/响应摘要、产物、审核、关联关系形成链路"
+            - "记录不可篡改，只能追加更正/覆写理由"
+        - id: IN-08
+          name: "素材编排（仅引用关系）"
+          details:
+            - "按 Shot 顺序引用素材（图/视频）"
+            - "输出编排清单/引用关系"
+            - "不做合成渲染"
+        - id: IN-09
+          name: "加密目录包导出 + 无导入预览（流式解密） + 导入迁移"
+          details:
+            - "导出包含资产本体 + 元数据 + 证据链 + 编排清单"
+            - "无需导入即可浏览/预览（流式解密）"
+            - "可导入新项目且保持关系与证据链一致性"
+        - id: IN-10
+          name: "低嵌套易操作前端体验"
+          details:
+            - "核心操作路径不超过 2 层导航深度"
+            - "主导航入口数量默认不超过 5"
+            - "资产卡片默认展示 3–6 个关键字段"
+      out:
+        - id: OUT-01
+          name: "多用户与权限系统"
+        - id: OUT-02
+          name: "剪辑合成与渲染输出（NLE 功能）"
+          details:
+            - "转场、字幕、音轨、时间线渲染均不做"
+        - id: OUT-03
+          name: "模型训练/微调/LoRA 训练管理"
+        - id: OUT-04
+          name: "云端同步/共享资产库"
+        - id: OUT-05
+          name: "复杂项目管理（排期/工时/看板）"
+
+    users_and_context:
+      primary_user: "单机单用户"
+      collaboration: "不支持（本期）"
+      target_environment_default: "Windows 单机环境为主（允许未来扩展，但不作为本期约束）"
+
+    key_workflows:
+      - id: WF-01
+        name: "生成闭环（最小闭环）"
+        steps:
+          - "需求输入（自然语言/脚本/分镜描述/参考图）"
+          - "提示词组装（产出 PromptPack 快照）"
+          - "执行生成（Provider HTTP 或本地工作流）→ 产出 Asset + GenerationRun"
+          - "自动审核（量化阈值）→ 通过/失败/进入抽检"
+          - "关联归档（Asset ↔ PromptPack ↔ Character/Style/Script/Shot ↔ Run ↔ ReviewResult）"
+      - id: WF-02
+        name: "素材编排（仅引用）"
+        steps:
+          - "建立 Shot 顺序"
+          - "为每个 Shot 引用 0..N 个素材（Asset）"
+          - "输出编排清单（顺序+引用关系）"
+      - id: WF-03
+        name: "导出/预览/导入迁移"
+        steps:
+          - "选择导出范围（Project/Series）"
+          - "生成可加密目录包"
+          - "不导入直接浏览/预览（流式解密）"
+          - "可导入新项目并保留关系与证据链一致性"
+
+    decisions:
+      - id: D-01
+        topic: "规模假设（用于性能/抽检）"
+        decision: "默认每项目 1k–50k 资产，视频占比 <30%。"
+      - id: D-02
+        topic: "资产删除策略"
+        decision: "默认软删除（回收站）+ 可清空。"
+      - id: D-03
+        topic: "提示词版本策略"
+        decision: "每次组装生成不可变 PromptPack 快照；复制编辑产生新版本。"
+      - id: D-04
+        topic: "证据链不可变性"
+        decision: "生成与审核记录不可篡改；只能追加更正/覆写理由。"
+      - id: D-05
+        topic: "角色脸一致参考来源"
+        decision: "Character 维护参考脸集合；审核以其为基准产出分数。"
+      - id: D-06
+        topic: "风格一致参考来源"
+        decision: "StyleProfile 作为风格基准，允许绑定参考图/样例资产。"
+      - id: D-07
+        topic: "审核输出字段"
+        decision: "至少输出 face_consistency_score、style_consistency_score、quality_score、overall_pass、reasons[]。"
+      - id: D-08
+        topic: "阈值配置粒度"
+        decision: "Project 默认阈值；Series/Character/StyleProfile 可覆写。"
+      - id: D-09
+        topic: "抽检策略"
+        decision: "通过项固定比例抽检（默认 5%）+ 新角色/新风格提高抽检比例。"
+      - id: D-10
+        topic: "人工覆写"
+        decision: "允许覆写通过/失败；必须填写原因并入证据链。"
+      - id: D-11
+        topic: "导出包内容范围"
+        decision: "包含资产文件本体 + 元数据与证据链 + 编排清单；不包含模型权重与外部凭证。"
+      - id: D-12
+        topic: "导出包预览能力"
+        decision: "默认提供缩略图/低码率代理或抽帧预览，不承诺全质量实时播放性能。"
+      - id: D-13
+        topic: "导入冲突策略"
+        decision: "以导入包为准创建新 Project/Series；同名自动重命名并保留映射记录。"
+      - id: D-14
+        topic: "首页信息密度"
+        decision: "资产卡片默认展示 3–6 个关键字段；更多信息在详情中展示。"
+      - id: D-15
+        topic: "低嵌套约束"
+        decision: "主导航入口不超过 5；核心路径不超过 2 层导航深度；详情用抽屉/详情页承载。"
+
+    non_functional_requirements:
+      performance:
+        requirements:
+          - "在 D-01 默认规模下，资产库浏览/筛选/打开详情应具备可接受的交互响应。"
+          - "生成任务支持后台执行与状态更新（不要求逐帧实时）。"
+      security:
+        requirements:
+          - "导出目录包必须可加密；密钥不得以明文形式与包一同存放。"
+          - "单机单用户前提下仍需防止误泄漏（例如误分享未加密包、误导出敏感信息）。"
+      observability:
+        requirements:
+          - "对生成调用、审核、导出/导入提供可追踪事件记录与错误原因。"
+          - "提供最小诊断信息以支持单机排障（例如健康状态、最近错误摘要）。"
+      rollback_and_safety:
+        requirements:
+          - "删除默认软删除并可恢复。"
+          - "关键变更（关联变更、人工覆写、导入）应保留变更记录与原因。"
+      compatibility:
+        requirements:
+          - "默认面向 Windows 单机环境；导出包应跨机器可用。"
+
+    acceptance_criteria:
+      - id: AC-01
+        type: "checklist"
+        title: "首页资产展示与关键字段"
+        checks:
+          - "首页可网格/列表展示图片与视频缩略图。"
+          - "每个资产卡片展示 3–6 个关键字段（如项目/系列/Shot/角色/生成时间/审核状态）。"
+          - "点击资产可进入详情查看完整信息与追溯入口。"
+      - id: AC-02
+        type: "gherkin"
+        title: "文生图生成并入库可追溯"
+        scenario: |
+          Given 我在“生成”入口选择“文生图”并输入需求
+          When 我提交生成
+          Then 系统生成一份提示词组装结果（PromptPack 快照）与一条生成记录（GenerationRun）
+          And 在生成完成后将图片保存到资产库（默认保存）
+          And 该资产可追溯到对应 PromptPack 与 GenerationRun
+      - id: AC-03
+        type: "checklist"
+        title: "四类生成入口覆盖"
+        checks:
+          - "系统提供文生图、图生图、文生视频、图生视频四类生成入口。"
+          - "四类入口生成结果均默认入库，可删除（软删除）。"
+      - id: AC-04
+        type: "gherkin"
+        title: "审核（量化阈值 + 自动通过 + 抽检）"
+        scenario: |
+          Given 我为某角色设置了一致性阈值
+          When 新生成资产完成审核
+          Then 系统输出量化分数（face/style/quality）与 overall_pass
+          And 根据阈值判定通过或失败
+          And 对通过项按抽检策略进入抽检队列或标记为已通过
+      - id: AC-05
+        type: "checklist"
+        title: "证据链追溯"
+        checks:
+          - "任一资产详情可展示其 PromptPack、Run、ReviewResult 与关联 Project/Series/Shot/Character/StyleProfile。"
+          - "任一证据链节点可反向追溯到上游输入（需求/脚本/参考图/提示词版本）。"
+          - "生成与审核记录不可被直接修改，只能追加更正/覆写理由。"
+      - id: AC-06
+        type: "checklist"
+        title: "素材编排（仅引用关系）"
+        checks:
+          - "可为 Series 建立 Shot 顺序。"
+          - "每个 Shot 可引用 0..N 个资产（图/视频）作为素材。"
+          - "系统可导出编排清单（Shot 顺序 + 素材引用关系）。"
+          - "系统不提供剪辑合成能力（转场/字幕/音轨/渲染输出不在范围内）。"
+      - id: AC-07
+        type: "checklist"
+        title: "导出加密目录包与预览/导入迁移"
+        checks:
+          - "可导出为可加密目录包。"
+          - "目录包无需导入即可浏览/预览（流式解密）。"
+          - "目录包可导入新项目，导入后关联关系与证据链保持一致（可追溯不丢失）。"
+          - "导出包不包含模型权重与外部服务凭证。"
+      - id: AC-08
+        type: "checklist"
+        title: "低嵌套易操作"
+        checks:
+          - "核心路径（首页→资产详情→追溯→跳转生成/编排）不超过 2 层导航深度。"
+          - "主导航入口数量不超过 5。"
+
+    constraints:
+      must_not:
+        - "不得输出任何代码实现或文件修改命令（本规范仅定义需求）。"
+        - "不得定义具体技术架构细节（如数据库表结构、具体库版本）。"
+      design_principles:
+        - "以一致性与可追溯为核心：默认保存证据链、默认可回溯。"
+        - "低嵌套、易操作：信息在少量页面/抽屉式详情中完成。"
+        - "可扩展 Provider：统一抽象支持外部 HTTP 与本地工作流。"
